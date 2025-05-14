@@ -64,7 +64,7 @@ export default function Product() {
     
     if (selectedColorId === 0) {
       toast({
-        title: "Please select a color",
+        title: "Por favor selecciona un color",
         variant: "destructive",
       });
       return;
@@ -78,8 +78,8 @@ export default function Product() {
     });
     
     toast({
-      title: "Added to cart",
-      description: `${product.name} has been added to your cart.`,
+      title: "Añadido al carrito",
+      description: `${product.name} ha sido añadido a tu carrito.`,
     });
   };
   
@@ -130,10 +130,10 @@ export default function Product() {
   if (!product) {
     return (
       <div className="pt-20 md:pt-24 container mx-auto px-4 py-16 text-center">
-        <h1 className="text-3xl font-bold mb-4">Product Not Found</h1>
-        <p className="mb-8">The product you're looking for doesn't exist or has been removed.</p>
+        <h1 className="text-3xl font-bold mb-4">Producto No Encontrado</h1>
+        <p className="mb-8">El producto que buscas no existe o ha sido eliminado.</p>
         <Link href="/shop">
-          <Button>Continue Shopping</Button>
+          <Button>Continuar Comprando</Button>
         </Link>
       </div>
     );
@@ -144,7 +144,7 @@ export default function Product() {
       <div className="container mx-auto px-4 py-8">
         <Link href="/shop" className="inline-flex items-center text-sm mb-4 hover:text-gold">
           <ChevronLeft className="h-4 w-4 mr-1" />
-          Back to Shop
+          Volver a la Tienda
         </Link>
         
         <div className="flex flex-col md:flex-row gap-8">
@@ -205,13 +205,13 @@ export default function Product() {
             
             {/* Size Selection */}
             <div className="mb-6">
-              <label className="block text-sm font-medium mb-2">Size</label>
+              <label className="block text-sm font-medium mb-2">Talla</label>
               <Select
                 value={selectedSize}
                 onValueChange={setSelectedSize}
               >
                 <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Select size" />
+                  <SelectValue placeholder="Selecciona la talla" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="XS">XS</SelectItem>
