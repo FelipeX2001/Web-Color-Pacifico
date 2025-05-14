@@ -62,8 +62,8 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
   const handleCheckout = () => {
     if (cart.items.length === 0) {
       toast({
-        title: "Your cart is empty",
-        description: "Add some products to your cart before checking out.",
+        title: "Tu carrito está vacío",
+        description: "Agrega algunos productos a tu carrito antes de finalizar la compra.",
         variant: "destructive"
       });
       return;
@@ -109,11 +109,11 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
             transition={{ duration: 0.3, ease: "easeInOut" }}
           >
             <div className="p-4 border-b flex justify-between items-center">
-              <h3 className="text-xl font-bold">Your Cart ({cart.items.length})</h3>
+              <h3 className="text-xl font-bold">Tu Carrito ({cart.items.length})</h3>
               <button 
                 className="text-gray-600 hover:text-black transition-colors duration-300"
                 onClick={onClose}
-                aria-label="Close cart"
+                aria-label="Cerrar carrito"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -123,13 +123,13 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
               {cart.items.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-full text-center">
                   <ShoppingBagIcon className="h-16 w-16 text-gray-300 mb-4" />
-                  <p className="text-gray-500 mb-4">Your cart is empty</p>
+                  <p className="text-gray-500 mb-4">Tu carrito está vacío</p>
                   <Button 
                     variant="outline" 
                     onClick={onClose}
                     className="btn uppercase"
                   >
-                    Continue Shopping
+                    Continuar Comprando
                   </Button>
                 </div>
               ) : (
