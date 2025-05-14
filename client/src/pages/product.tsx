@@ -225,7 +225,7 @@ export default function Product() {
             
             {/* Quantity */}
             <div className="mb-6">
-              <label className="block text-sm font-medium mb-2">Quantity</label>
+              <label className="block text-sm font-medium mb-2">Cantidad</label>
               <div className="flex items-center border w-32">
                 <button 
                   className="px-3 py-2 border-r hover:bg-gray-100 transition-colors duration-300"
@@ -249,44 +249,44 @@ export default function Product() {
               className="btn w-full py-3 bg-black text-white uppercase mb-4 hover:bg-gold transition-colors duration-300"
               onClick={handleAddToCart}
             >
-              Add to Cart
+              Añadir al Carrito
             </Button>
             
             {/* Wishlist and Share */}
             <div className="flex space-x-4 mb-6">
               <button className="flex items-center text-sm hover:text-gold">
                 <Heart className="h-4 w-4 mr-1" />
-                Add to Wishlist
+                Añadir a Favoritos
               </button>
               <button className="flex items-center text-sm hover:text-gold">
                 <Share2 className="h-4 w-4 mr-1" />
-                Share
+                Compartir
               </button>
             </div>
             
             {/* Product Details Tabs */}
             <Tabs defaultValue="details" className="mt-8">
               <TabsList className="grid grid-cols-3 mb-4">
-                <TabsTrigger value="details">Details</TabsTrigger>
-                <TabsTrigger value="shipping">Shipping</TabsTrigger>
-                <TabsTrigger value="returns">Returns</TabsTrigger>
+                <TabsTrigger value="details">Detalles</TabsTrigger>
+                <TabsTrigger value="shipping">Envío</TabsTrigger>
+                <TabsTrigger value="returns">Devoluciones</TabsTrigger>
               </TabsList>
               <TabsContent value="details" className="text-sm text-gray-700">
-                <p>Our {product.name} is crafted from premium materials designed for comfort and style. The perfect addition to your coastal wardrobe.</p>
+                <p>Nuestro {product.name} está confeccionado con materiales premium diseñados para comodidad y estilo. La adición perfecta a tu guardarropa costero.</p>
                 <ul className="list-disc pl-5 mt-2">
-                  <li>100% premium cotton</li>
-                  <li>Machine washable</li>
-                  <li>Ethically produced</li>
-                  <li>Regular fit</li>
+                  <li>100% algodón premium</li>
+                  <li>Lavable a máquina</li>
+                  <li>Producción ética</li>
+                  <li>Ajuste regular</li>
                 </ul>
               </TabsContent>
               <TabsContent value="shipping" className="text-sm text-gray-700">
-                <p>Free shipping on all orders over $50. Standard delivery takes 3-5 business days.</p>
-                <p className="mt-2">Express shipping options available at checkout.</p>
+                <p>Envío gratuito en todos los pedidos superiores a $50. La entrega estándar tarda de 3 a 5 días hábiles.</p>
+                <p className="mt-2">Opciones de envío express disponibles al finalizar la compra.</p>
               </TabsContent>
               <TabsContent value="returns" className="text-sm text-gray-700">
-                <p>We offer a 30-day return policy for unworn items in original packaging.</p>
-                <p className="mt-2">See our returns page for more details on how to process your return.</p>
+                <p>Ofrecemos una política de devolución de 30 días para artículos no usados en su embalaje original.</p>
+                <p className="mt-2">Consulta nuestra página de devoluciones para más detalles sobre cómo procesar tu devolución.</p>
               </TabsContent>
             </Tabs>
           </div>
@@ -295,7 +295,7 @@ export default function Product() {
         {/* Related Products */}
         {!relatedLoading && relatedProducts && relatedProducts.length > 0 && (
           <div className="mt-16">
-            <h2 className="text-2xl font-bold mb-8">You May Also Like</h2>
+            <h2 className="text-2xl font-bold mb-8">También Te Puede Gustar</h2>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
               {relatedProducts.slice(0, 4).map((relatedProduct: any) => (
                 <ProductCard 
