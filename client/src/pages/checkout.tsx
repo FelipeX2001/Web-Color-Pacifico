@@ -1,0 +1,284 @@
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useCart } from "@/hooks/useCart";
+import { useToast } from "@/hooks/use-toast";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Separator } from "@/components/ui/separator";
+import { ChevronLeft, CreditCard } from "lucide-react";
+
+export default function Checkout() {
+  const { toast } = useToast();
+  const { cart, clearCart } = useCart();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  
+  // Fetch product details for cart items
+  const { data: products } = useQuery({
+    queryKey: ['/api/products'],
+  });
+  
+  // Fetch colors
+  const { data: colors } = useQuery({
+    queryKey: ['/api/colors'],
+  });
+  
+  // Calculate totals
+  const subtotal = products 
+    ? cart.items.reduce((acc, item) => {
+        const product = products.find((p: any) => p.id === item.productId);
+        return acc + (product ? Number(product.price) * item.quantity : 0);
+      }, 0)
+    : 0;
+    
+  const shipping = subtotal > 100 ? 0 : 10;
+  const total = subtotal + shipping;
+  
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (cart.items.length === 0) {
+      toast({
+        title: "Your cart is empty",
+        description: "Add some products to your cart before checking out.",
+        variant: "destructive"
+      });
+      return;
+    }
+    
+    setIsSubmitting(true);
+    
+    // Simulate payment processing
+    setTimeout(() => {
+      toast({
+        title: "Order placed successfully!",
+        description: "Thank you for your purchase.",
+      });
+      clearCart();
+      setIsSubmitting(false);
+      window.location.href = "/";
+    }, 1500);
+  };
+  
+  const getProductName = (productId: number) => {
+    if (!products) return "Loading...";
+    const product = products.find((p: any) => p.id === productId);
+    return product ? product.name : "Product not found";
+  };
+  
+  const getProductPrice = (productId: number) => {
+    if (!products) return 0;
+    const product = products.find((p: any) => p.id === productId);
+    return product ? Number(product.price) : 0;
+  };
+  
+  const getColorName = (colorId: number) => {
+    if (!colors) return "";
+    const color = colors.find((c: any) => c.id === colorId);
+    return color ? color.name : "";
+  };
+  
+  return (
+    <div className="pt-20 md:pt-24 bg-gray-50">
+      <div className="container mx-auto px-4 py-8">
+        <Link href="/shop" className="inline-flex items-center text-sm mb-6 hover:text-gold">
+          <ChevronLeft className="h-4 w-4 mr-1" />
+          Continue Shopping
+        </Link>
+        
+        <h1 className="text-3xl font-bold mb-8">Checkout</h1>
+        
+        <div className="flex flex-col lg:flex-row gap-8">
+          {/* Checkout Form */}
+          <div className="lg:w-2/3">
+            <form onSubmit={handleSubmit}>
+              <Card className="mb-6">
+                <CardHeader>
+                  <CardTitle>Shipping Information</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="firstName">First Name</Label>
+                      <Input id="firstName" required />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="lastName">Last Name</Label>
+                      <Input id="lastName" required />
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="email">Email</Label>
+                    <Input id="email" type="email" required />
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="phone">Phone</Label>
+                    <Input id="phone" type="tel" required />
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="address">Address</Label>
+                    <Input id="address" required />
+                  </div>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="city">City</Label>
+                      <Input id="city" required />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="state">State</Label>
+                      <Input id="state" required />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="zip">ZIP Code</Label>
+                      <Input id="zip" required />
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="country">Country</Label>
+                    <Select defaultValue="US">
+                      <SelectTrigger id="country">
+                        <SelectValue placeholder="Select country" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="US">United States</SelectItem>
+                        <SelectItem value="CA">Canada</SelectItem>
+                        <SelectItem value="MX">Mexico</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card className="mb-6">
+                <CardHeader>
+                  <CardTitle>Payment Method</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="cardNumber">Card Number</Label>
+                    <div className="flex">
+                      <Input id="cardNumber" placeholder="1234 5678 9012 3456" required />
+                      <CreditCard className="ml-2 h-5 w-5 self-center text-gray-400" />
+                    </div>
+                  </div>
+                  
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="expiry">Expiration Date</Label>
+                      <Input id="expiry" placeholder="MM/YY" required />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="cvc">CVC</Label>
+                      <Input id="cvc" placeholder="123" required />
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="nameOnCard">Name on Card</Label>
+                    <Input id="nameOnCard" required />
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Button 
+                type="submit" 
+                className="btn w-full py-3 bg-black text-white uppercase hover:bg-gold transition-colors duration-300"
+                disabled={isSubmitting || cart.items.length === 0}
+              >
+                {isSubmitting ? "Processing Order..." : "Place Order"}
+              </Button>
+            </form>
+          </div>
+          
+          {/* Order Summary */}
+          <div className="lg:w-1/3">
+            <Card>
+              <CardHeader>
+                <CardTitle>Order Summary</CardTitle>
+                <CardDescription>
+                  {cart.items.length} {cart.items.length === 1 ? 'item' : 'items'} in your cart
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {cart.items.length === 0 ? (
+                  <div className="text-center py-6">
+                    <p className="text-gray-500 mb-4">Your cart is empty</p>
+                    <Link href="/shop">
+                      <Button variant="outline">Continue Shopping</Button>
+                    </Link>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {cart.items.map((item) => (
+                      <div key={item.id} className="flex justify-between py-2">
+                        <div>
+                          <p className="font-medium">{getProductName(item.productId)}</p>
+                          <p className="text-sm text-gray-500">
+                            {getColorName(item.colorId)} / {item.size} / Qty: {item.quantity}
+                          </p>
+                        </div>
+                        <p className="font-medium">
+                          ${(getProductPrice(item.productId) * item.quantity).toFixed(2)}
+                        </p>
+                      </div>
+                    ))}
+                    
+                    <Separator />
+                    
+                    <div className="flex justify-between">
+                      <p>Subtotal</p>
+                      <p className="font-medium">${subtotal.toFixed(2)}</p>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <p>Shipping</p>
+                      <p className="font-medium">
+                        {shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`}
+                      </p>
+                    </div>
+                    
+                    <Separator />
+                    
+                    <div className="flex justify-between">
+                      <p className="font-bold">Total</p>
+                      <p className="font-bold">${total.toFixed(2)}</p>
+                    </div>
+                  </div>
+                )}
+              </CardContent>
+              <CardFooter className="flex flex-col space-y-2">
+                <p className="text-sm text-gray-500 w-full">
+                  Free shipping on orders over $100
+                </p>
+                <p className="text-sm text-gray-500 w-full">
+                  30-day return policy
+                </p>
+              </CardFooter>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,46 @@
+import { Link } from "wouter";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+
+export default function HeroSection() {
+  return (
+    <section className="pt-20 md:pt-24">
+      <div className="relative h-[70vh] md:h-[80vh] overflow-hidden">
+        <img 
+          src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080" 
+          alt="Coastal lifestyle fashion" 
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-center justify-center text-white px-4">
+          <motion.h2 
+            className="text-4xl md:text-6xl mb-4 text-center"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            SUMMER COLLECTION
+          </motion.h2>
+          <motion.p 
+            className="subheading text-lg md:text-xl mb-6 text-center max-w-xl"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
+            Discover our premium coastal-inspired clothing line
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+          >
+            <Link href="/shop">
+              <Button className="btn bg-gold text-white px-8 py-3 text-lg uppercase tracking-wider hover:bg-opacity-90 transition-colors duration-300">
+                Shop Now
+              </Button>
+            </Link>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
