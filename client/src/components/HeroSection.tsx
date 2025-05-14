@@ -18,7 +18,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            SUMMER COLLECTION
+            COLECCIÓN VERANO
           </motion.h2>
           <motion.p 
             className="subheading text-lg md:text-xl mb-6 text-center max-w-xl"
@@ -26,7 +26,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            Discover our premium coastal-inspired clothing line
+            Descubre nuestra línea de ropa premium inspirada en la costa
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -35,7 +35,7 @@ export default function HeroSection() {
           >
             <Link href="/shop">
               <Button className="btn bg-gold text-white px-8 py-3 text-lg uppercase tracking-wider hover:bg-opacity-90 transition-colors duration-300">
-                Shop Now
+                Comprar Ahora
               </Button>
             </Link>
           </motion.div>

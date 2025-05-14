@@ -39,7 +39,7 @@ export default function Home() {
       {/* Categories Section */}
       <section className="py-16 px-4">
         <div className="container mx-auto">
-          <h2 className="text-3xl md:text-4xl mb-10 text-center">CATEGORIES</h2>
+          <h2 className="text-3xl md:text-4xl mb-10 text-center">CATEGORÍAS</h2>
           
           {isLoading ? (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
@@ -62,8 +62,8 @@ export default function Home() {
       {/* Featured Products */}
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl md:text-4xl mb-2 text-center">FEATURED PRODUCTS</h2>
-          <p className="subheading text-center text-gray-600 mb-10">Our most popular items this season</p>
+          <h2 className="text-3xl md:text-4xl mb-2 text-center">PRODUCTOS DESTACADOS</h2>
+          <p className="subheading text-center text-gray-600 mb-10">Nuestros artículos más populares esta temporada</p>
           
           {isLoading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -92,7 +92,7 @@ export default function Home() {
           <div className="text-center mt-12">
             <Link href="/shop">
               <Button variant="outline" className="btn inline-block px-8 py-3 border-2 border-black text-black uppercase hover:bg-black hover:text-white transition-colors duration-300 text-lg tracking-wider">
-                View All Products
+                Ver Todos los Productos
               </Button>
             </Link>
           </div>
@@ -111,17 +111,17 @@ export default function Home() {
               />
             </div>
             <div className="md:w-1/2">
-              <h2 className="text-3xl md:text-4xl mb-6">OUR STORY</h2>
+              <h2 className="text-3xl md:text-4xl mb-6">NUESTRA HISTORIA</h2>
               <div className="h-1 w-16 bg-gold mb-6"></div>
               <p className="text-gray-700 mb-4">
-                Color Pacifico was born from a passion for the coastal lifestyle and a commitment to sustainable fashion. Our designs capture the essence of beach sunsets, ocean waves, and the relaxed yet sophisticated vibe of coastal living.
+                Color Pacífico nació de una pasión por el estilo de vida costero y un compromiso con la moda sostenible. Nuestros diseños capturan la esencia de los atardeceres en la playa, las olas del océano y el ambiente relajado pero sofisticado de la vida costera.
               </p>
               <p className="text-gray-700 mb-6">
-                Every piece in our collection is crafted with attention to detail and a focus on ethical production methods. We use premium fabrics and work with artisans who share our vision for quality and sustainability.
+                Cada pieza en nuestra colección está elaborada con atención al detalle y un enfoque en métodos de producción éticos. Utilizamos telas premium y trabajamos con artesanos que comparten nuestra visión de calidad y sostenibilidad.
               </p>
               <Link href="/about">
                 <Button className="btn inline-block px-6 py-2 bg-gold text-white uppercase hover:bg-opacity-90 transition-colors duration-300">
-                  Learn More
+                  Saber Más
                 </Button>
               </Link>
             </div>

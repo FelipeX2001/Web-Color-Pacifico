@@ -44,31 +44,31 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
               href="/" 
               className={`nav-item text-black hover:text-gold transition-colors duration-300 ${location === '/' ? 'text-gold' : ''}`}
             >
-              Home
+              Inicio
             </Link>
             <Link 
               href="/shop" 
               className={`nav-item text-black hover:text-gold transition-colors duration-300 ${location.startsWith('/shop') ? 'text-gold' : ''}`}
             >
-              Shop
+              Tienda
             </Link>
             <Link 
               href="/shop/collections" 
               className={`nav-item text-black hover:text-gold transition-colors duration-300 ${location === '/shop/collections' ? 'text-gold' : ''}`}
             >
-              Collections
+              Colecciones
             </Link>
             <Link 
               href="/about" 
               className={`nav-item text-black hover:text-gold transition-colors duration-300 ${location === '/about' ? 'text-gold' : ''}`}
             >
-              About
+              Nosotros
             </Link>
             <Link 
               href="/contact" 
               className={`nav-item text-black hover:text-gold transition-colors duration-300 ${location === '/contact' ? 'text-gold' : ''}`}
             >
-              Contact
+              Contacto
             </Link>
           </nav>
           
@@ -106,35 +106,35 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
             className="block py-2 text-black hover:text-gold transition-colors duration-300"
             onClick={closeMobileMenu}
           >
-            Home
+            Inicio
           </Link>
           <Link 
             href="/shop" 
             className="block py-2 text-black hover:text-gold transition-colors duration-300"
             onClick={closeMobileMenu}
           >
-            Shop
+            Tienda
           </Link>
           <Link 
             href="/shop/collections" 
             className="block py-2 text-black hover:text-gold transition-colors duration-300"
             onClick={closeMobileMenu}
           >
-            Collections
+            Colecciones
           </Link>
           <Link 
             href="/about" 
             className="block py-2 text-black hover:text-gold transition-colors duration-300"
             onClick={closeMobileMenu}
           >
-            About
+            Nosotros
           </Link>
           <Link 
             href="/contact" 
             className="block py-2 text-black hover:text-gold transition-colors duration-300"
             onClick={closeMobileMenu}
           >
-            Contact
+            Contacto
           </Link>
         </div>
       </div>

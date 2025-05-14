@@ -35,9 +35,9 @@ export default function NewsletterSection() {
   return (
     <section className="py-16 bg-black text-white">
       <div className="container mx-auto px-4 text-center">
-        <h2 className="text-3xl md:text-4xl mb-4">JOIN OUR NEWSLETTER</h2>
+        <h2 className="text-3xl md:text-4xl mb-4">ÚNETE A NUESTRO BOLETÍN</h2>
         <p className="subheading mb-8 max-w-xl mx-auto">
-          Subscribe to receive updates, access to exclusive deals, and more.
+          Suscríbete para recibir actualizaciones, acceso a ofertas exclusivas y más.
         </p>
         
         <form 
@@ -46,7 +46,7 @@ export default function NewsletterSection() {
         >
           <Input
             type="email"
-            placeholder="Your email address"
+            placeholder="Tu dirección de email"
             className="flex-grow px-4 py-3 text-black focus:outline-none focus:ring-2 focus:ring-gold"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -57,7 +57,7 @@ export default function NewsletterSection() {
             className="btn bg-gold text-white px-6 py-3 uppercase hover:bg-opacity-90 transition-colors duration-300"
             disabled={isSubmitting}
           >
-            {isSubmitting ? "Subscribing..." : "Subscribe"}
+            {isSubmitting ? "Suscribiendo..." : "Suscribirse"}
           </Button>
         </form>
       </div>

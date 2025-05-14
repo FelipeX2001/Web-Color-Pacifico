@@ -28,7 +28,7 @@ export default function InstagramSection() {
     <section className="py-16 bg-gray-50">
       <div className="container mx-auto px-4">
         <h2 className="text-3xl md:text-4xl mb-2 text-center">#COLORPACIFICO</h2>
-        <p className="subheading text-center text-gray-600 mb-10">Follow us on Instagram for more inspiration</p>
+        <p className="subheading text-center text-gray-600 mb-10">Síguenos en Instagram para más inspiración</p>
         
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {instagramPosts.map((post) => (
@@ -52,7 +52,7 @@ export default function InstagramSection() {
             rel="noopener noreferrer" 
             className="text-black hover:text-gold transition-colors duration-300 flex items-center justify-center"
           >
-            <span className="mr-2">View More on Instagram</span>
+            <span className="mr-2">Ver Más en Instagram</span>
             <svg 
               xmlns="http://www.w3.org/2000/svg" 
               width="16" 
