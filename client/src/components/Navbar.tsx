@@ -28,7 +28,7 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
           <button 
             className="md:hidden"
             onClick={toggleMobileMenu}
-            aria-label="Toggle mobile menu"
+            aria-label="Alternar menú móvil"
           >
             <Menu className="h-6 w-6" />
           </button>
@@ -74,15 +74,15 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
           
           {/* Right side icons */}
           <div className="flex items-center space-x-4 md:space-x-6">
-            <button className="relative p-1" aria-label="Search">
+            <button className="relative p-1" aria-label="Buscar">
               <Search className="h-5 w-5" />
             </button>
-            <button className="relative p-1" aria-label="Account">
+            <button className="relative p-1" aria-label="Cuenta">
               <User className="h-5 w-5" />
             </button>
             <button 
               className="relative p-1" 
-              aria-label="Cart" 
+              aria-label="Carrito" 
               onClick={toggleCart}
             >
               <ShoppingBag className="h-5 w-5" />

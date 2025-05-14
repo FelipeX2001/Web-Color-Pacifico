@@ -148,7 +148,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                         <button 
                           className="text-gray-500 hover:text-black transition-colors duration-300"
                           onClick={() => removeFromCart(item.id)}
-                          aria-label="Remove item"
+                          aria-label="Eliminar artículo"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -161,7 +161,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                           <button 
                             className="px-2 py-1 border-r hover:bg-gray-100 transition-colors duration-300"
                             onClick={() => handleDecreaseQuantity(item.id)}
-                            aria-label="Decrease quantity"
+                            aria-label="Disminuir cantidad"
                           >
                             -
                           </button>
@@ -169,7 +169,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                           <button 
                             className="px-2 py-1 border-l hover:bg-gray-100 transition-colors duration-300"
                             onClick={() => handleIncreaseQuantity(item.id)}
-                            aria-label="Increase quantity"
+                            aria-label="Aumentar cantidad"
                           >
                             +
                           </button>
@@ -189,15 +189,15 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                   <p className="font-bold">${total.toFixed(2)}</p>
                 </div>
                 <div className="flex justify-between mb-4">
-                  <p>Shipping</p>
-                  <p>Calculated at checkout</p>
+                  <p>Envío</p>
+                  <p>Calculado al finalizar</p>
                 </div>
                 <Link href="/checkout">
                   <Button 
                     className="btn w-full py-3 bg-black text-white uppercase mb-3 hover:bg-gold transition-colors duration-300"
                     onClick={handleCheckout}
                   >
-                    Checkout
+                    Finalizar Compra
                   </Button>
                 </Link>
                 <Button 
@@ -205,7 +205,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                   className="btn w-full py-3 border border-black text-black uppercase hover:bg-gray-100 transition-colors duration-300"
                   onClick={onClose}
                 >
-                  Continue Shopping
+                  Continuar Comprando
                 </Button>
               </div>
             )}
