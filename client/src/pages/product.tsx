@@ -186,18 +186,23 @@ export default function Product() {
           
           {/* Product Info */}
           <div className="md:w-1/2">
-            <h1 className="text-3xl font-bold mb-2">{product.name}</h1>
-            <p className="text-2xl mb-4">$189.900</p>
+            <h1 className="text-2xl font-bold tracking-wide uppercase mb-2">{product.name}</h1>
+            <p className="text-2xl mb-6">${parseInt(product.price).toLocaleString()}</p>
             
             <div className="mb-6">
-              <p className="text-gray-700">{product.description}</p>
-              <p className="text-green-600 font-semibold mt-2">Envío Gratis a todo el país</p>
-              <p className="text-gray-700 mt-1">Algodón peruano 310</p>
+              <p className="text-gray-700">
+                Camiseta efecto lavado con bolsillo y logo bordado, de algodón 100% orgánico y corte oversize.
+              </p>
+              <p className="text-gray-700 mt-1">{product.description}</p>
             </div>
             
             {/* Color Selection */}
             <div className="mb-6">
-              <label className="block text-sm font-medium mb-2">Color</label>
+              <div className="flex items-center mb-2">
+                <span className="text-sm font-medium mr-2">Color</span>
+                <span className="text-sm text-gray-500">-</span>
+                <span className="text-sm text-gray-500 ml-2">Negro</span>
+              </div>
               <ColorSelector 
                 colors={getProductColors()} 
                 selectedColorId={selectedColorId} 
@@ -223,14 +228,17 @@ export default function Product() {
                   </button>
                 ))}
               </div>
+              <p className="text-sm mt-4">
+                Camiseta efecto lavado con bolsillo y logo bordado, de algodón 100% orgánico y corte oversize.
+              </p>
             </div>
             
             {/* Add to Cart Button */}
             <Button 
-              className="w-full py-4 bg-black text-white uppercase mb-6 hover:bg-gold transition-colors duration-300 font-bold"
+              className="w-full py-4 bg-black text-white uppercase mb-6 hover:bg-opacity-90 transition-all duration-300 font-medium tracking-wider"
               onClick={handleAddToCart}
             >
-              AÑADIR AL CARRITO
+              AGREGAR AL CARRITO
             </Button>
             
             {/* Additional Information */}

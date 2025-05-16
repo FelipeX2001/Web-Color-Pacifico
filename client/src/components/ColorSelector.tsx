@@ -28,7 +28,7 @@ export default function ColorSelector({
           className={`color-option flex items-center justify-center w-7 h-7 rounded-full ${
             selectedColorId === color.id ? 'ring-2 ring-gold' : ''
           }`}
-          style={{ backgroundColor: color.hexCode }}
+          style={{ backgroundColor: "#000" }}
           onMouseEnter={() => onSelectColor(color.id)}
           onClick={() => onSelectColor(color.id)}
           aria-label={`Ver perspectiva de la prenda`}

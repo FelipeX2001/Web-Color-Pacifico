@@ -99,10 +99,10 @@ export default function ProductCard({ product, colors }: ProductCardProps) {
         />
       </div>
       <Button 
-        className="btn w-full py-2 bg-black text-white uppercase hover:bg-gold transition-colors duration-300"
+        className="btn w-full py-3 bg-black text-white uppercase hover:bg-opacity-90 transition-all duration-300 font-medium tracking-wider"
         onClick={handleAddToCart}
       >
-        Añadir al Carrito
+        AÑADIR AL CARRITO
       </Button>
     </div>
   );
