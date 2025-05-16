@@ -35,7 +35,7 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
           
           {/* Logo */}
           <Link href="/" className="flex-1 md:flex-initial text-center md:text-left">
-            <img src="/logo/logo_blanco.jpg" alt="Color Pacifico" className="h-12 md:h-14 inline-block" />
+            <img src="/logo_blanco.jpg" alt="Color Pacifico" className="h-12 md:h-14 inline-block" />
           </Link>
           
           {/* Desktop Navigation */}
