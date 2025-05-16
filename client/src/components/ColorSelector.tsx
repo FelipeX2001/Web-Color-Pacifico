@@ -18,9 +18,10 @@ export default function ColorSelector({
           key={color.id}
           className={`color-option ${selectedColorId === color.id ? 'selected' : ''}`}
           style={{ backgroundColor: color.hexCode }}
+          onMouseEnter={() => onSelectColor(color.id)}
           onClick={() => onSelectColor(color.id)}
-          aria-label={`Select ${color.name} color`}
-          title={color.name}
+          aria-label={`Ver perspectiva de la prenda`}
+          title="Ver otra perspectiva"
         />
       ))}
     </div>

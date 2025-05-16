@@ -187,10 +187,12 @@ export default function Product() {
           {/* Product Info */}
           <div className="md:w-1/2">
             <h1 className="text-3xl font-bold mb-2">{product.name}</h1>
-            <p className="text-2xl mb-4">${Number(product.price).toFixed(2)}</p>
+            <p className="text-2xl mb-4">$189.900</p>
             
             <div className="mb-6">
               <p className="text-gray-700">{product.description}</p>
+              <p className="text-green-600 font-semibold mt-2">Envío Gratis a todo el país</p>
+              <p className="text-gray-700 mt-1">Algodón peruano 310</p>
             </div>
             
             {/* Color Selection */}
@@ -214,8 +216,6 @@ export default function Product() {
                   <SelectValue placeholder="Selecciona la talla" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="XS">XS</SelectItem>
-                  <SelectItem value="S">S</SelectItem>
                   <SelectItem value="M">M</SelectItem>
                   <SelectItem value="L">L</SelectItem>
                   <SelectItem value="XL">XL</SelectItem>

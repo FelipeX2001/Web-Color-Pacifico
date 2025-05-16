@@ -37,7 +37,7 @@ export default function HeroSection() {
           </video>
         )}
         
-        <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-center justify-center text-white px-4">
+        <div className="absolute inset-0 bg-black bg-opacity-60 flex flex-col items-center justify-center text-white px-4">
           <motion.h2 
             className="text-4xl md:text-6xl mb-4 text-center"
             initial={{ opacity: 0, y: 20 }}

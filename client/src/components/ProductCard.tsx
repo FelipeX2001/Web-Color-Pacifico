@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Product, Color } from "@shared/schema";
@@ -18,15 +18,39 @@ export default function ProductCard({ product, colors }: ProductCardProps) {
   const [selectedColorId, setSelectedColorId] = useState<number>(
     colors.length > 0 ? colors[0].id : 0
   );
+  const [currentImageIndex, setCurrentImageIndex] = useState<number>(0);
+  const [currentImageUrl, setCurrentImageUrl] = useState<string>(product.imageUrl);
   
+  // Esta función actualiza la imagen según el color (perspectiva) seleccionado
   const handleColorSelect = (colorId: number) => {
     setSelectedColorId(colorId);
+    
+    // Encontrar el índice del color seleccionado en el array de colores
+    const colorIndex = colors.findIndex(color => color.id === colorId);
+    
+    // Si tenemos imágenes disponibles para este producto y el color existe
+    if (product.imageUrls && product.imageUrls.length > 0 && colorIndex >= 0) {
+      // Si el índice del color está dentro del rango de imágenes disponibles
+      if (colorIndex < product.imageUrls.length) {
+        setCurrentImageIndex(colorIndex);
+        setCurrentImageUrl(product.imageUrls[colorIndex]);
+      }
+    }
   };
+  
+  // Inicializar la imagen cuando cambia el producto
+  useEffect(() => {
+    if (product.imageUrls && product.imageUrls.length > 0) {
+      setCurrentImageUrl(product.imageUrls[0]);
+    } else {
+      setCurrentImageUrl(product.imageUrl);
+    }
+  }, [product]);
   
   const handleAddToCart = () => {
     if (selectedColorId === 0) {
       toast({
-        title: "Please select a color",
+        title: "Por favor selecciona una talla",
         variant: "destructive"
       });
       return;
@@ -36,12 +60,12 @@ export default function ProductCard({ product, colors }: ProductCardProps) {
       productId: product.id,
       colorId: selectedColorId,
       quantity: 1,
-      size: "M", // Default size
+      size: "M", // Talla por defecto
     });
     
     toast({
-      title: "Added to cart",
-      description: `${product.name} has been added to your cart.`,
+      title: "Añadido al carrito",
+      description: `${product.name} ha sido añadido a tu carrito.`,
     });
   };
   
@@ -50,13 +74,13 @@ export default function ProductCard({ product, colors }: ProductCardProps) {
       <div className="mb-4 overflow-hidden relative">
         <Link href={`/product/${product.slug}`}>
           <img 
-            src={product.imageUrl} 
+            src={currentImageUrl} 
             alt={product.name} 
-            className="product-image w-full h-80 object-cover"
+            className="product-image w-full h-80 object-cover transition-all duration-300"
           />
           {product.isNew && (
             <div className="absolute top-2 right-2 bg-gold text-white text-sm font-bold px-2 py-1">
-              NEW
+              NUEVO
             </div>
           )}
         </Link>
@@ -66,7 +90,7 @@ export default function ProductCard({ product, colors }: ProductCardProps) {
           <Link href={`/product/${product.slug}`}>
             <h3 className="font-bold text-lg">{product.name}</h3>
           </Link>
-          <p className="text-gray-700">${Number(product.price).toFixed(2)}</p>
+          <p className="text-gray-700">$189.900</p>
         </div>
         <ColorSelector 
           colors={colors} 
@@ -78,7 +102,7 @@ export default function ProductCard({ product, colors }: ProductCardProps) {
         className="btn w-full py-2 bg-black text-white uppercase hover:bg-gold transition-colors duration-300"
         onClick={handleAddToCart}
       >
-        Add to Cart
+        Añadir al Carrito
       </Button>
     </div>
   );
