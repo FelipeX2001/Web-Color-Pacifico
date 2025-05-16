@@ -1,16 +1,42 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export default function HeroSection() {
+  const isMobile = useIsMobile();
+  
   return (
     <section className="pt-20 md:pt-24">
       <div className="relative h-[70vh] md:h-[80vh] overflow-hidden">
-        <img 
-          src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080" 
-          alt="Coastal lifestyle fashion" 
-          className="w-full h-full object-cover"
-        />
+        {/* Video para móvil */}
+        {isMobile && (
+          <video 
+            autoPlay 
+            muted 
+            loop 
+            playsInline
+            className="w-full h-full object-cover"
+          >
+            <source src="/videos/video_banner_mobile.mp4" type="video/mp4" />
+            Tu navegador no soporta videos HTML5.
+          </video>
+        )}
+        
+        {/* Video para escritorio */}
+        {!isMobile && (
+          <video 
+            autoPlay 
+            muted 
+            loop 
+            playsInline
+            className="w-full h-full object-cover"
+          >
+            <source src="/videos/video_banner_pc.mp4" type="video/mp4" />
+            Tu navegador no soporta videos HTML5.
+          </video>
+        )}
+        
         <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-center justify-center text-white px-4">
           <motion.h2 
             className="text-4xl md:text-6xl mb-4 text-center"
