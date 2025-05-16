@@ -18,7 +18,7 @@ export default function HeroSection() {
             playsInline
             className="w-full h-full object-cover"
           >
-            <source src="/video_banner_mobile.mp4" type="video/mp4" />
+            <source src="/videos/video_banner_mobile.mp4" type="video/mp4" />
             Tu navegador no soporta videos HTML5.
           </video>
         )}
@@ -32,7 +32,7 @@ export default function HeroSection() {
             playsInline
             className="w-full h-full object-cover"
           >
-            <source src="/video_banner_pc.mp4" type="video/mp4" />
+            <source src="/videos/video_banner_pc.mp4" type="video/mp4" />
             Tu navegador no soporta videos HTML5.
           </video>
         )}

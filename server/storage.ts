@@ -127,10 +127,10 @@ export class MemStorage implements IStorage {
         slug: "camisa-negra-01",
         description: "Camisa negra de algodón peruano 310. Envío Gratis a todo el país. Disponible en tallas M, L y XL.",
         price: "189900",
-        imageUrl: "/negra_01_frontal.PNG",
+        imageUrl: "/fotos/camisa_negra_01/negra_01_frontal.PNG",
         imageUrls: [
-          "/negra_01_frontal.PNG",
-          "/negra_01_frontal.PNG"
+          "/fotos/camisa_negra_01/negra_01_frontal.PNG",
+          "/fotos/camisa_negra_01/negra_01_espalda.PNG"
         ],
         categoryId: 1,
         isFeatured: true,
@@ -141,10 +141,10 @@ export class MemStorage implements IStorage {
         slug: "camisa-negra-02",
         description: "Camisa negra de algodón peruano 310. Envío Gratis a todo el país. Disponible en tallas M, L y XL.",
         price: "189900",
-        imageUrl: "/negra_02_frontal.PNG",
+        imageUrl: "/fotos/camisa_negra_02/negra_02_frontal.PNG",
         imageUrls: [
-          "/negra_02_frontal.PNG",
-          "/negra_02_frontal.PNG"
+          "/fotos/camisa_negra_02/negra_02_frontal.PNG",
+          "/fotos/camisa_negra_02/negra_02_espalda.PNG"
         ],
         categoryId: 1,
         isFeatured: true,
@@ -155,10 +155,11 @@ export class MemStorage implements IStorage {
         slug: "camisa-negra-03",
         description: "Camisa negra de algodón peruano 310. Envío Gratis a todo el país. Disponible en tallas M, L y XL.",
         price: "189900",
-        imageUrl: "/negra_03_frontal.PNG",
+        imageUrl: "/fotos/camisa_negra_03/negra_03_frontal.PNG",
         imageUrls: [
-          "/negra_03_frontal.PNG",
-          "/negra_03_frontal.PNG"
+          "/fotos/camisa_negra_03/negra_03_frontal.PNG",
+          "/fotos/camisa_negra_03/negra_03_espalda.PNG",
+          "/fotos/camisa_negra_03/negra_03_adicional.jpg"
         ],
         categoryId: 1,
         isFeatured: true,
@@ -169,10 +170,10 @@ export class MemStorage implements IStorage {
         slug: "camisa-negra-04",
         description: "Camisa negra de algodón peruano 310. Envío Gratis a todo el país. Disponible en tallas M, L y XL.",
         price: "189900",
-        imageUrl: "/negra_04_frontal.PNG",
+        imageUrl: "/fotos/camisa_negra_04/negra_04_frontal.PNG",
         imageUrls: [
-          "/negra_04_frontal.PNG",
-          "/negra_04_frontal.PNG"
+          "/fotos/camisa_negra_04/negra_04_frontal.PNG",
+          "/fotos/camisa_negra_04/negra_04_espalda.PNG"
         ],
         categoryId: 1,
         isFeatured: false,
@@ -183,10 +184,11 @@ export class MemStorage implements IStorage {
         slug: "polo-blanca-01",
         description: "Polo blanco de algodón peruano 310. Envío Gratis a todo el país. Disponible en tallas M, L y XL.",
         price: "189900",
-        imageUrl: "/polo_blanca_01.PNG",
+        imageUrl: "/fotos/polo_blanca_01/polo_blanca_01.PNG",
         imageUrls: [
-          "/polo_blanca_01.PNG",
-          "/polo_blanca_01.PNG"
+          "/fotos/polo_blanca_01/polo_blanca_01.PNG",
+          "/fotos/polo_blanca_01/polo_blanca_02.PNG",
+          "/fotos/polo_blanca_01/polo_negra.PNG"
         ],
         categoryId: 1,
         isFeatured: false,
