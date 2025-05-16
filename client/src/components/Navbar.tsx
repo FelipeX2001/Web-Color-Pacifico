@@ -21,7 +21,7 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
   };
   
   return (
-    <header className={`fixed w-full bg-white z-50 transition-all duration-300 ${scrolled ? 'shadow-sm' : ''}`}>
+    <header className={`fixed w-full bg-black z-50 transition-all duration-300 ${scrolled ? 'shadow-sm' : ''}`}>
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Mobile menu button */}
@@ -30,25 +30,25 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
             onClick={toggleMobileMenu}
             aria-label="Alternar menú móvil"
           >
-            <Menu className="h-6 w-6" />
+            <Menu className="h-6 w-6 text-white" />
           </button>
           
           {/* Logo */}
           <Link href="/" className="flex-1 md:flex-initial text-center md:text-left">
-            <h1 className="text-2xl md:text-3xl font-bold tracking-tighter">COLOR PACIFICO</h1>
+            <img src="/logo/logo_blanco.jpg" alt="Color Pacifico" className="h-12 md:h-14 inline-block" />
           </Link>
           
           {/* Desktop Navigation */}
           <nav className="hidden md:flex space-x-8">
             <Link 
               href="/" 
-              className={`nav-item text-black hover:text-gold transition-colors duration-300 ${location === '/' ? 'text-gold' : ''}`}
+              className={`nav-item text-white hover:text-gold transition-colors duration-300 ${location === '/' ? 'text-gold' : ''}`}
             >
               Inicio
             </Link>
             <Link 
               href="/shop" 
-              className={`nav-item text-black hover:text-gold transition-colors duration-300 ${location.startsWith('/shop') ? 'text-gold' : ''}`}
+              className={`nav-item text-white hover:text-gold transition-colors duration-300 ${location.startsWith('/shop') ? 'text-gold' : ''}`}
             >
               Tienda
             </Link>
