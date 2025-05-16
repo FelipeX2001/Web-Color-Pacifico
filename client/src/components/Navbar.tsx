@@ -54,19 +54,19 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
             </Link>
             <Link 
               href="/shop/collections" 
-              className={`nav-item text-black hover:text-gold transition-colors duration-300 ${location === '/shop/collections' ? 'text-gold' : ''}`}
+              className={`nav-item text-white hover:text-gold transition-colors duration-300 ${location === '/shop/collections' ? 'text-gold' : ''}`}
             >
               Colecciones
             </Link>
             <Link 
               href="/about" 
-              className={`nav-item text-black hover:text-gold transition-colors duration-300 ${location === '/about' ? 'text-gold' : ''}`}
+              className={`nav-item text-white hover:text-gold transition-colors duration-300 ${location === '/about' ? 'text-gold' : ''}`}
             >
               Nosotros
             </Link>
             <Link 
               href="/contact" 
-              className={`nav-item text-black hover:text-gold transition-colors duration-300 ${location === '/contact' ? 'text-gold' : ''}`}
+              className={`nav-item text-white hover:text-gold transition-colors duration-300 ${location === '/contact' ? 'text-gold' : ''}`}
             >
               Contacto
             </Link>
@@ -75,17 +75,17 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
           {/* Right side icons */}
           <div className="flex items-center space-x-4 md:space-x-6">
             <button className="relative p-1" aria-label="Buscar">
-              <Search className="h-5 w-5" />
+              <Search className="h-5 w-5 text-white" />
             </button>
             <button className="relative p-1" aria-label="Cuenta">
-              <User className="h-5 w-5" />
+              <User className="h-5 w-5 text-white" />
             </button>
             <button 
               className="relative p-1" 
               aria-label="Carrito" 
               onClick={toggleCart}
             >
-              <ShoppingBag className="h-5 w-5" />
+              <ShoppingBag className="h-5 w-5 text-white" />
               {cartItemsCount > 0 && (
                 <span className="cart-item-count">{cartItemsCount}</span>
               )}
