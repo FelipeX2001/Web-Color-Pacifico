@@ -1,0 +1,30 @@
+cambios
+
+-Todas las imagenes donde muestras las prendas de vestir, utiliza el tamaño original de la imagen para que no se vea cortada.
+-Para los circulos de colores abajo de cada prenda en vez de ser colores planos, dentro del circulo coloca
+1. en el primer circulo una flecha para arriba
+2. en el segundo circulo una flecha para abajo
+3. si existe un tercer circulo, una estrella
+
+-En el header elimina el titulo y boton de Colecciones 
+
+-En la pagina principal en la seccion de categorias, eliminala completamente
+
+-Para cada prenda de vestir (actualmente 5) crea una subpagina que se abra al dar click en la imagen de su respectiva prenda, en esa subpagina basate en la del pantallazo que te envie, donde se vea la prenda (otra vez los botones que anteriormente agregamos, para cambiar la imagen de la prenda). el titulo, precio, tallas disponibles y agregar al carrito. agrega debajo del titulo una pequeña descripción.
+
+-en la pagina principal en la sección de NUESTRA HISTORIA, cambia la foto por esta: client/public/fotos/Fotos Extra/pacifico_foto.webp
+y en el texto escribe esto:
+Color Pacífico nace desde la espuma del mar, el canto de una ballena y la fuerza de la costa.
+
+No venimos de una gran historia, aún. Pero estamos aquí para contar una nueva.
+
+Somos una marca de ropa inspirada en el Pacífico Colombiano —en su gente, su ritmo, su arte, y sobre todo, en su energía. Aunque nuestros colores sean blanco y negro, no lo confundas: no somos neutros. Somos contraste, fuerza, identidad.
+
+Nuestros íconos y estampados hablan de ballenas que cruzan océanos, de olas que no se detienen, de cultura viva que merece ser vista. No nos disfrazamos de moda: usamos la moda para contar una historia que apenas empieza. La del orgullo de una región que inspira desde el primer tambor hasta el último atardecer.
+
+Aquí no vendemos solo ropa. Vendemos un grito, una ola, una causa. Una forma de decir: el Pacífico está presente, y se viste de historia.
+
+-usando este mismo material crea una subpágina de Nosotros y que se acceda por el botón del mismo nombre en el header
+
+finalmente coloca esta cancion que suene cuando se abra la pagina:client/public/audio/En los Manglares - Cancion de fondo.mp3
+agrega en el header un icono de bafle (sonido) que permita mutear y desmutear la musica de fondo

@@ -36,28 +36,7 @@ export default function Home() {
     <>
       <HeroSection />
       
-      {/* Categories Section */}
-      <section className="py-16 px-4">
-        <div className="container mx-auto">
-          <h2 className="text-3xl md:text-4xl mb-10 text-center">CATEGORÍAS</h2>
-          
-          {isLoading ? (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-              {[...Array(4)].map((_, i) => (
-                <div key={i} className="animate-pulse">
-                  <div className="bg-gray-200 h-64 md:h-80 w-full"></div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-              {categories && categories.map((category: any) => (
-                <CategoryCard key={category.id} category={category} />
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
+
       
       {/* Featured Products */}
       <section className="py-16 bg-gray-50">
@@ -105,7 +84,7 @@ export default function Home() {
           <div className="flex flex-col md:flex-row items-center">
             <div className="md:w-1/2 mb-8 md:mb-0 md:pr-8">
               <img 
-                src="https://images.unsplash.com/photo-1517840901100-8179e982acb7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&h=1200" 
+                src="/fotos/Fotos Extra/pacifico_foto.webp" 
                 alt="Color Pacifico brand story" 
                 className="w-full h-auto rounded-lg shadow-lg"
               />
@@ -114,10 +93,19 @@ export default function Home() {
               <h2 className="text-3xl md:text-4xl mb-6">NUESTRA HISTORIA</h2>
               <div className="h-1 w-16 bg-gold mb-6"></div>
               <p className="text-gray-700 mb-4">
-                Color Pacífico nació de una pasión por el estilo de vida costero y un compromiso con la moda sostenible. Nuestros diseños capturan la esencia de los atardeceres en la playa, las olas del océano y el ambiente relajado pero sofisticado de la vida costera.
+                Color Pacífico nace desde la espuma del mar, el canto de una ballena y la fuerza de la costa.
+              </p>
+              <p className="text-gray-700 mb-4">
+                No venimos de una gran historia, aún. Pero estamos aquí para contar una nueva.
+              </p>
+              <p className="text-gray-700 mb-4">
+                Somos una marca de ropa inspirada en el Pacífico Colombiano —en su gente, su ritmo, su arte, y sobre todo, en su energía. Aunque nuestros colores sean blanco y negro, no lo confundas: no somos neutros. Somos contraste, fuerza, identidad.
+              </p>
+              <p className="text-gray-700 mb-4">
+                Nuestros íconos y estampados hablan de ballenas que cruzan océanos, de olas que no se detienen, de cultura viva que merece ser vista. No nos disfrazamos de moda: usamos la moda para contar una historia que apenas empieza. La del orgullo de una región que inspira desde el primer tambor hasta el último atardecer.
               </p>
               <p className="text-gray-700 mb-6">
-                Cada pieza en nuestra colección está elaborada con atención al detalle y un enfoque en métodos de producción éticos. Utilizamos telas premium y trabajamos con artesanos que comparten nuestra visión de calidad y sostenibilidad.
+                Aquí no vendemos solo ropa. Vendemos un grito, una ola, una causa. Una forma de decir: el Pacífico está presente, y se viste de historia.
               </p>
               <Link href="/about">
                 <Button className="btn inline-block px-6 py-2 bg-gold text-white uppercase hover:bg-opacity-90 transition-colors duration-300">

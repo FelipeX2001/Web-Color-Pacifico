@@ -52,12 +52,7 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
             >
               Tienda
             </Link>
-            <Link 
-              href="/shop/collections" 
-              className={`nav-item text-white hover:text-gold transition-colors duration-300 ${location === '/shop/collections' ? 'text-gold' : ''}`}
-            >
-              Colecciones
-            </Link>
+
             <Link 
               href="/about" 
               className={`nav-item text-white hover:text-gold transition-colors duration-300 ${location === '/about' ? 'text-gold' : ''}`}
@@ -115,13 +110,7 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
           >
             Tienda
           </Link>
-          <Link 
-            href="/shop/collections" 
-            className="block py-2 text-black hover:text-gold transition-colors duration-300"
-            onClick={closeMobileMenu}
-          >
-            Colecciones
-          </Link>
+
           <Link 
             href="/about" 
             className="block py-2 text-black hover:text-gold transition-colors duration-300"

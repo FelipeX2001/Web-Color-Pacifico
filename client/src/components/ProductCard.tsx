@@ -76,7 +76,7 @@ export default function ProductCard({ product, colors }: ProductCardProps) {
           <img 
             src={currentImageUrl} 
             alt={product.name} 
-            className="product-image w-full h-80 object-cover transition-all duration-300"
+            className="product-image w-full object-contain transition-all duration-300"
           />
           {product.isNew && (
             <div className="absolute top-2 right-2 bg-gold text-white text-sm font-bold px-2 py-1">
