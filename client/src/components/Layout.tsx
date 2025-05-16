@@ -2,6 +2,7 @@ import { ReactNode, useState, useEffect } from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import CartDrawer from "./CartDrawer";
+import AudioPlayer from "./AudioPlayer";
 import { useCart } from "@/hooks/useCart";
 
 interface LayoutProps {
@@ -50,6 +51,8 @@ export default function Layout({ children }: LayoutProps) {
         isOpen={isCartOpen} 
         onClose={toggleCart} 
       />
+      {/* Audio Player */}
+      <AudioPlayer />
       {/* Overlay for when cart is open */}
       {isCartOpen && (
         <div 
