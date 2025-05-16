@@ -123,120 +123,76 @@ export class MemStorage implements IStorage {
     // Create products
     const productData: InsertProduct[] = [
       {
-        name: "Coastal Breeze T-Shirt",
-        slug: "coastal-breeze-t-shirt",
-        description: "Lightweight and comfortable t-shirt inspired by coastal sunsets. Perfect for a day at the beach or casual evening out.",
-        price: "45.00",
-        imageUrl: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000",
+        name: "Camisa Negra 01",
+        slug: "camisa-negra-01",
+        description: "Camisa negra de algodón peruano 310. Envío Gratis a todo el país. Disponible en tallas M, L y XL.",
+        price: "189900",
+        imageUrl: "/fotos/camisa_negra_01/negra_01_frontal.PNG",
         imageUrls: [
-          "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000",
-          "https://images.unsplash.com/photo-1618354691438-25bc04584c23?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000",
-          "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000"
+          "/fotos/camisa_negra_01/negra_01_frontal.PNG",
+          "/fotos/camisa_negra_01/negra_01_espalda.PNG"
+        ],
+        categoryId: 1,
+        isFeatured: true,
+        isNew: true
+      },
+      {
+        name: "Camisa Negra 02",
+        slug: "camisa-negra-02",
+        description: "Camisa negra de algodón peruano 310. Envío Gratis a todo el país. Disponible en tallas M, L y XL.",
+        price: "189900",
+        imageUrl: "/fotos/camisa_negra_02/negra_02_frontal.PNG",
+        imageUrls: [
+          "/fotos/camisa_negra_02/negra_02_frontal.PNG",
+          "/fotos/camisa_negra_02/negra_02_espalda.PNG"
         ],
         categoryId: 1,
         isFeatured: true,
         isNew: false
       },
       {
-        name: "Pacific Waves Hoodie",
-        slug: "pacific-waves-hoodie",
-        description: "Stay warm with our super-soft Pacific Waves hoodie. Features a relaxed fit and ocean-inspired design.",
-        price: "79.00",
-        imageUrl: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000",
+        name: "Camisa Negra 03",
+        slug: "camisa-negra-03",
+        description: "Camisa negra de algodón peruano 310. Envío Gratis a todo el país. Disponible en tallas M, L y XL.",
+        price: "189900",
+        imageUrl: "/fotos/camisa_negra_03/negra_03_frontal.PNG",
         imageUrls: [
-          "https://images.unsplash.com/photo-1556821840-3a63f95609a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000",
-          "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000",
-          "https://images.unsplash.com/photo-1627910016961-ee310ef7f3df?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000"
+          "/fotos/camisa_negra_03/negra_03_frontal.PNG",
+          "/fotos/camisa_negra_03/negra_03_espalda.PNG",
+          "/fotos/camisa_negra_03/negra_03_adicional.jpg"
         ],
-        categoryId: 2,
+        categoryId: 1,
         isFeatured: true,
         isNew: false
       },
       {
-        name: "Sunset Boulevard Jacket",
-        slug: "sunset-boulevard-jacket",
-        description: "Our premium jacket with a timeless design. Water-resistant and perfect for those cool coastal evenings.",
-        price: "125.00",
-        imageUrl: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000",
+        name: "Camisa Negra 04",
+        slug: "camisa-negra-04",
+        description: "Camisa negra de algodón peruano 310. Envío Gratis a todo el país. Disponible en tallas M, L y XL.",
+        price: "189900",
+        imageUrl: "/fotos/camisa_negra_04/negra_04_frontal.PNG",
         imageUrls: [
-          "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000",
-          "https://images.unsplash.com/photo-1548883354-7622d03aca27?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000",
-          "https://images.unsplash.com/photo-1495385794356-15371f348c31?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000"
-        ],
-        categoryId: 3,
-        isFeatured: true,
-        isNew: true
-      },
-      {
-        name: "Offshore Cap",
-        slug: "offshore-cap",
-        description: "Classic cap featuring our signature X logo. Adjustable strap for the perfect fit.",
-        price: "35.00",
-        imageUrl: "https://images.unsplash.com/photo-1534215754734-18e55d13e346?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000",
-        imageUrls: [
-          "https://images.unsplash.com/photo-1534215754734-18e55d13e346?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000",
-          "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000",
-          "https://images.unsplash.com/photo-1517941823-815bea90d291?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000"
-        ],
-        categoryId: 4,
-        isFeatured: true,
-        isNew: false
-      },
-      {
-        name: "Golden Hour Tee",
-        slug: "golden-hour-tee",
-        description: "Inspired by beach sunsets, this tee captures the magic of golden hour with a minimalist design.",
-        price: "42.00",
-        imageUrl: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000",
-        imageUrls: [
-          "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000",
-          "https://images.unsplash.com/photo-1503341504253-dff4815485f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000"
+          "/fotos/camisa_negra_04/negra_04_frontal.PNG",
+          "/fotos/camisa_negra_04/negra_04_espalda.PNG"
         ],
         categoryId: 1,
         isFeatured: false,
         isNew: true
       },
       {
-        name: "Ocean Blue Zip Hoodie",
-        slug: "ocean-blue-zip-hoodie",
-        description: "Premium zip hoodie in a vibrant ocean blue. Features a comfortable fit and front pockets.",
-        price: "85.00",
-        imageUrl: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000",
+        name: "Polo Blanca 01",
+        slug: "polo-blanca-01",
+        description: "Polo blanco de algodón peruano 310. Envío Gratis a todo el país. Disponible en tallas M, L y XL.",
+        price: "189900",
+        imageUrl: "/fotos/polo_blanca_01/polo_blanca_01.PNG",
         imageUrls: [
-          "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000",
-          "https://images.unsplash.com/photo-1556821840-3a63f95609a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000"
+          "/fotos/polo_blanca_01/polo_blanca_01.PNG",
+          "/fotos/polo_blanca_01/polo_blanca_02.PNG",
+          "/fotos/polo_blanca_01/polo_negra.PNG"
         ],
-        categoryId: 2,
+        categoryId: 1,
         isFeatured: false,
         isNew: false
-      },
-      {
-        name: "Urban Explorer Jacket",
-        slug: "urban-explorer-jacket",
-        description: "Versatile jacket designed for both city and coastal adventures. Water-resistant with hidden pockets.",
-        price: "135.00",
-        imageUrl: "https://images.unsplash.com/photo-1548883354-7622d03aca27?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000",
-        imageUrls: [
-          "https://images.unsplash.com/photo-1548883354-7622d03aca27?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000",
-          "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000"
-        ],
-        categoryId: 3,
-        isFeatured: false,
-        isNew: false
-      },
-      {
-        name: "Beach Tote Bag",
-        slug: "beach-tote-bag",
-        description: "Spacious tote bag perfect for beach days. Made from durable canvas with our signature gold accents.",
-        price: "55.00",
-        imageUrl: "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000",
-        imageUrls: [
-          "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000",
-          "https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000"
-        ],
-        categoryId: 4,
-        isFeatured: false,
-        isNew: true
       }
     ];
     
@@ -244,16 +200,13 @@ export class MemStorage implements IStorage {
       this.createProduct(product);
     });
     
-    // Create product-color relationships
+    // Create product-color relationships (representando diferentes vistas y no colores reales)
     const productColorData: { productId: number, colorIds: number[] }[] = [
-      { productId: 1, colorIds: [1, 2, 3] },
-      { productId: 2, colorIds: [3, 1, 5] },
-      { productId: 3, colorIds: [7, 3] },
-      { productId: 4, colorIds: [3, 4, 6] },
-      { productId: 5, colorIds: [6, 4, 2] },
-      { productId: 6, colorIds: [1, 3, 5] },
-      { productId: 7, colorIds: [2, 7, 3] },
-      { productId: 8, colorIds: [4, 6, 1] }
+      { productId: 1, colorIds: [3, 4] }, // Camisa Negra 01: frontal, espalda
+      { productId: 2, colorIds: [3, 4] }, // Camisa Negra 02: frontal, espalda
+      { productId: 3, colorIds: [3, 4, 5] }, // Camisa Negra 03: frontal, espalda, adicional
+      { productId: 4, colorIds: [3, 4] }, // Camisa Negra 04: frontal, espalda
+      { productId: 5, colorIds: [4, 3, 1] }  // Polo Blanca 01: diferentes vistas
     ];
     
     productColorData.forEach(({ productId, colorIds }) => {
