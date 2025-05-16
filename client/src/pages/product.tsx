@@ -154,10 +154,10 @@ export default function Product() {
               <img 
                 src={selectedImage} 
                 alt={product.name} 
-                className="w-full h-auto object-cover"
+                className="w-full h-auto object-contain"
               />
             </div>
-            <div className="grid grid-cols-4 gap-2">
+            <div className="hidden">
               <button 
                 onClick={() => setSelectedImage(product.imageUrl)}
                 className={`border ${selectedImage === product.imageUrl ? 'border-gold' : 'border-gray-200'}`}
@@ -165,7 +165,7 @@ export default function Product() {
                 <img 
                   src={product.imageUrl} 
                   alt={`${product.name} thumbnail`} 
-                  className="w-full h-24 object-cover"
+                  className="w-full h-24 object-contain"
                 />
               </button>
               {product.imageUrls && product.imageUrls.map((imgUrl, idx) => (
@@ -177,7 +177,7 @@ export default function Product() {
                   <img 
                     src={imgUrl} 
                     alt={`${product.name} thumbnail ${idx + 1}`} 
-                    className="w-full h-24 object-cover"
+                    className="w-full h-24 object-contain"
                   />
                 </button>
               ))}
@@ -207,88 +207,43 @@ export default function Product() {
             
             {/* Size Selection */}
             <div className="mb-6">
-              <label className="block text-sm font-medium mb-2">Talla</label>
-              <Select
-                value={selectedSize}
-                onValueChange={setSelectedSize}
-              >
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Selecciona la talla" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="M">M</SelectItem>
-                  <SelectItem value="L">L</SelectItem>
-                  <SelectItem value="XL">XL</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            
-            {/* Quantity */}
-            <div className="mb-6">
-              <label className="block text-sm font-medium mb-2">Cantidad</label>
-              <div className="flex items-center border w-32">
-                <button 
-                  className="px-3 py-2 border-r hover:bg-gray-100 transition-colors duration-300"
-                  onClick={() => handleQuantityChange('decrease')}
-                  disabled={quantity <= 1}
-                >
-                  -
-                </button>
-                <span className="flex-1 text-center py-2">{quantity}</span>
-                <button 
-                  className="px-3 py-2 border-l hover:bg-gray-100 transition-colors duration-300"
-                  onClick={() => handleQuantityChange('increase')}
-                >
-                  +
-                </button>
+              <h3 className="block text-sm font-medium mb-2">TALLA</h3>
+              <div className="flex flex-wrap gap-2">
+                {["XS", "S", "M", "L", "XL", "XXL"].map((size) => (
+                  <button
+                    key={size}
+                    className={`w-10 h-10 flex items-center justify-center border ${
+                      selectedSize === size 
+                        ? 'bg-black text-white border-black' 
+                        : 'border-gray-300 hover:border-black'
+                    }`}
+                    onClick={() => setSelectedSize(size)}
+                  >
+                    {size}
+                  </button>
+                ))}
               </div>
             </div>
             
             {/* Add to Cart Button */}
             <Button 
-              className="btn w-full py-3 bg-black text-white uppercase mb-4 hover:bg-gold transition-colors duration-300"
+              className="w-full py-4 bg-black text-white uppercase mb-6 hover:bg-gold transition-colors duration-300 font-bold"
               onClick={handleAddToCart}
             >
-              Añadir al Carrito
+              AÑADIR AL CARRITO
             </Button>
             
-            {/* Wishlist and Share */}
-            <div className="flex space-x-4 mb-6">
-              <button className="flex items-center text-sm hover:text-gold">
-                <Heart className="h-4 w-4 mr-1" />
-                Añadir a Favoritos
-              </button>
-              <button className="flex items-center text-sm hover:text-gold">
-                <Share2 className="h-4 w-4 mr-1" />
-                Compartir
-              </button>
+            {/* Additional Information */}
+            <div className="mt-6 pt-6 border-t border-gray-200 space-y-4">
+              <div className="flex items-center">
+                <span className="font-medium mr-2">Material:</span>
+                <span>Algodón peruano 310</span>
+              </div>
+              <div className="flex items-center">
+                <span className="font-medium mr-2">Envío:</span>
+                <span className="text-green-600">Gratis a todo el país</span>
+              </div>
             </div>
-            
-            {/* Product Details Tabs */}
-            <Tabs defaultValue="details" className="mt-8">
-              <TabsList className="grid grid-cols-3 mb-4">
-                <TabsTrigger value="details">Detalles</TabsTrigger>
-                <TabsTrigger value="shipping">Envío</TabsTrigger>
-                <TabsTrigger value="returns">Devoluciones</TabsTrigger>
-              </TabsList>
-              <TabsContent value="details" className="text-sm text-gray-700">
-                <p>Nuestro {product.name} está confeccionado con materiales premium diseñados para comodidad y estilo. La adición perfecta a tu guardarropa costero.</p>
-                <ul className="list-disc pl-5 mt-2">
-                  <li>100% algodón premium</li>
-                  <li>Lavable a máquina</li>
-                  <li>Producción ética</li>
-                  <li>Ajuste regular</li>
-                </ul>
-              </TabsContent>
-              <TabsContent value="shipping" className="text-sm text-gray-700">
-                <p>Envío gratuito en todos los pedidos superiores a $50. La entrega estándar tarda de 3 a 5 días hábiles.</p>
-                <p className="mt-2">Opciones de envío express disponibles al finalizar la compra.</p>
-              </TabsContent>
-              <TabsContent value="returns" className="text-sm text-gray-700">
-                <p>Ofrecemos una política de devolución de 30 días para artículos no usados en su embalaje original.</p>
-                <p className="mt-2">Consulta nuestra página de devoluciones para más detalles sobre cómo procesar tu devolución.</p>
-              </TabsContent>
-            </Tabs>
           </div>
         </div>
         

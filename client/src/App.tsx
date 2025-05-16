@@ -10,6 +10,7 @@ import Home from "@/pages/home";
 import Shop from "@/pages/shop";
 import Product from "@/pages/product";
 import Checkout from "@/pages/checkout";
+import About from "@/pages/about";
 
 function Router() {
   return (
@@ -20,6 +21,7 @@ function Router() {
         <Route path="/shop/:category" component={Shop} />
         <Route path="/product/:slug" component={Product} />
         <Route path="/checkout" component={Checkout} />
+        <Route path="/about" component={About} />
         <Route component={NotFound} />
       </Switch>
     </Layout>
