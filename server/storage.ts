@@ -127,9 +127,9 @@ export class MemStorage implements IStorage {
         slug: "camisa-negra-01",
         description: "Camisa negra de algodón peruano 310. Envío Gratis a todo el país. Disponible en tallas M, L y XL.",
         price: "189900",
-        imageUrl: "/fotos/camisa_negra_01/negra_01_frontal.PNG",
+        imageUrl: "/negra_01_frontal.PNG",
         imageUrls: [
-          "/fotos/camisa_negra_01/negra_01_frontal.PNG",
+          "/negra_01_frontal.PNG",
           "/fotos/camisa_negra_01/negra_01_espalda.PNG"
         ],
         categoryId: 1,
