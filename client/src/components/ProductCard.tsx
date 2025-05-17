@@ -42,8 +42,11 @@ export default function ProductCard({ product, colors }: ProductCardProps) {
   useEffect(() => {
     if (product.imageUrls && product.imageUrls.length > 0) {
       setCurrentImageUrl(product.imageUrls[0]);
-    } else {
+    } else if (product.imageUrl) {
       setCurrentImageUrl(product.imageUrl);
+    } else {
+      // Si no hay imágenes, podemos establecer una imagen por defecto
+      console.warn('Producto sin imágenes:', product.name);
     }
   }, [product]);
   

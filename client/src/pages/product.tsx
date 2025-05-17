@@ -31,7 +31,7 @@ export default function ProductPage() {
   
   // Fetch product details
   const { data: product, isLoading: productLoading } = useQuery<ProductType>({
-    queryKey: ['/api/products/slug', params?.slug],
+    queryKey: [`/api/products/slug/${params?.slug}`],
     enabled: !!params?.slug,
   });
   
@@ -42,7 +42,7 @@ export default function ProductPage() {
   
   // Fetch related products
   const { data: relatedProducts, isLoading: relatedLoading } = useQuery<ProductType[]>({
-    queryKey: ['/api/products/related', product?.categoryId],
+    queryKey: [`/api/products/related/${product?.categoryId}`],
     enabled: !!product?.categoryId,
   });
   
@@ -266,7 +266,10 @@ export default function ProductPage() {
               {relatedProducts.slice(0, 4).map((relatedProduct) => (
                 <ProductCard 
                   key={relatedProduct.id} 
-                  product={relatedProduct} 
+                  product={{
+                    ...relatedProduct,
+                    imageUrls: relatedProduct.imageUrls || []
+                  }} 
                   colors={colors || []} 
                 />
               ))}
