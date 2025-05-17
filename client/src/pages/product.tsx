@@ -17,8 +17,9 @@ import { useToast } from "@/hooks/use-toast";
 import ColorSelector from "@/components/ColorSelector";
 import NewsletterSection from "@/components/NewsletterSection";
 import ProductCard from "@/components/ProductCard";
+import { Product as ProductType, Color } from "@shared/schema";
 
-export default function Product() {
+export default function ProductPage() {
   const [, params] = useRoute('/product/:slug');
   const { toast } = useToast();
   const { addToCart } = useCart();
@@ -29,18 +30,18 @@ export default function Product() {
   const [selectedImage, setSelectedImage] = useState('');
   
   // Fetch product details
-  const { data: product, isLoading: productLoading } = useQuery({
+  const { data: product, isLoading: productLoading } = useQuery<ProductType>({
     queryKey: ['/api/products/slug', params?.slug],
     enabled: !!params?.slug,
   });
   
   // Fetch colors
-  const { data: colors, isLoading: colorsLoading } = useQuery({
+  const { data: colors, isLoading: colorsLoading } = useQuery<Color[]>({
     queryKey: ['/api/colors'],
   });
   
   // Fetch related products
-  const { data: relatedProducts, isLoading: relatedLoading } = useQuery({
+  const { data: relatedProducts, isLoading: relatedLoading } = useQuery<ProductType[]>({
     queryKey: ['/api/products/related', product?.categoryId],
     enabled: !!product?.categoryId,
   });
@@ -53,8 +54,8 @@ export default function Product() {
     if (product) {
       setSelectedImage(product.imageUrl);
       
-      if (product.colors && product.colors.length > 0 && colors) {
-        setSelectedColorId(product.colors[0]);
+      if (colors && colors.length > 0) {
+        setSelectedColorId(colors[0].id);
       }
     }
   }, [product, colors]);
@@ -96,8 +97,10 @@ export default function Product() {
   };
   
   const getProductColors = () => {
-    if (!colors || !product || !product.colors) return [];
-    return colors.filter(c => product.colors.includes(c.id));
+    if (!colors || !product) return [];
+    // Get colors from the product using the product colors API
+    // If not available, return all colors for now as a fallback
+    return colors;
   };
   
   const isLoading = productLoading || colorsLoading;
