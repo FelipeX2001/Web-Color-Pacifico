@@ -263,13 +263,11 @@ export default function ProductPage() {
           <div className="mt-16">
             <h2 className="text-2xl font-bold mb-8">También Te Puede Gustar</h2>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              {relatedProducts.slice(0, 4).map((relatedProduct: any) => (
+              {relatedProducts.slice(0, 4).map((relatedProduct) => (
                 <ProductCard 
                   key={relatedProduct.id} 
                   product={relatedProduct} 
-                  colors={colors.filter((color: any) => 
-                    relatedProduct.colors.includes(color.id)
-                  )} 
+                  colors={colors || []} 
                 />
               ))}
             </div>
