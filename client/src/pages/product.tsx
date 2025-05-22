@@ -88,15 +88,17 @@ export default function ProductPage() {
     setSelectedColorId(colorId);
     
     // Cambiar la imagen según el color seleccionado
-    if (product && product.imageUrls && product.imageUrls.length > 0) {
+    if (product) {
       // Obtener índice del color seleccionado para determinar qué imagen mostrar
-      const colorIndex = colors?.findIndex(c => c.id === colorId) || 0;
+      const availableColors = getProductColors();
+      const colorIndex = availableColors.findIndex(c => c.id === colorId);
       
       if (colorIndex === 0) {
-        // Para el primer color mostrar la imagen principal
+        // Para el primer índice mostrar la imagen principal
         setSelectedImage(product.imageUrl);
-      } else if (colorIndex < product.imageUrls.length + 1) {
-        // Para otros colores mostrar la imagen correspondiente
+      } else if (colorIndex > 0 && product.imageUrls && colorIndex <= product.imageUrls.length) {
+        // Para otros índices mostrar la imagen correspondiente de imageUrls
+        // Restamos 1 porque el índice 0 es para la imagen principal
         setSelectedImage(product.imageUrls[colorIndex - 1]);
       }
     }
@@ -112,9 +114,17 @@ export default function ProductPage() {
   
   const getProductColors = () => {
     if (!colors || !product) return [];
-    // Get colors from the product using the product colors API
-    // If not available, return all colors for now as a fallback
-    return colors;
+    
+    // Definir cuántos botones necesitamos basados en el número de imágenes
+    // La imagen principal (imageUrl) más cualquier imagen adicional en imageUrls
+    let numberOfImages = 1; // Siempre tenemos al menos la imagen principal
+    
+    if (product.imageUrls && product.imageUrls.length > 0) {
+      numberOfImages += product.imageUrls.length;
+    }
+    
+    // Devolver solo la cantidad de colores que corresponde al número de imágenes
+    return colors.slice(0, numberOfImages);
   };
   
   const isLoading = productLoading || colorsLoading;
