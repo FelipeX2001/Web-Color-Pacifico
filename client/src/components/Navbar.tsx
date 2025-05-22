@@ -68,13 +68,7 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
           </nav>
           
           {/* Right side icons */}
-          <div className="flex items-center space-x-4 md:space-x-6">
-            <button className="relative p-1" aria-label="Buscar">
-              <Search className="h-5 w-5 text-white" />
-            </button>
-            <button className="relative p-1" aria-label="Cuenta">
-              <User className="h-5 w-5 text-white" />
-            </button>
+          <div className="flex items-center">
             <button 
               className="relative p-1" 
               aria-label="Carrito" 

@@ -270,10 +270,10 @@ export default function Checkout() {
               </CardContent>
               <CardFooter className="flex flex-col space-y-2">
                 <p className="text-sm text-gray-500 w-full">
-                  Free shipping on orders over $100
+                  Envío gratis en pedidos superiores a $100.000
                 </p>
                 <p className="text-sm text-gray-500 w-full">
-                  30-day return policy
+                  Política de devolución de 30 días
                 </p>
               </CardFooter>
             </Card>

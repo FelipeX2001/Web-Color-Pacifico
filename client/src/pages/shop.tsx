@@ -44,9 +44,9 @@ export default function Shop() {
   const getCategoryTitle = () => {
     if (categorySlug && categories) {
       const category = categories.find((cat: any) => cat.slug === categorySlug);
-      return category ? category.name : 'All Products';
+      return category ? category.name : 'Todos los Productos';
     }
-    return 'All Products';
+    return 'Todos los Productos';
   };
   
   const getSortedProducts = () => {
@@ -89,10 +89,10 @@ export default function Shop() {
               }}
             >
               <SelectTrigger className="w-full md:w-[200px]">
-                <SelectValue placeholder="Filter by Category" />
+                <SelectValue placeholder="Filtrar por Categoría" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Products</SelectItem>
+                <SelectItem value="all">Todos los Productos</SelectItem>
                 {categories && categories.map((category: any) => (
                   <SelectItem key={category.id} value={category.slug}>
                     {category.name}
@@ -109,14 +109,14 @@ export default function Shop() {
               onValueChange={setSortOption}
             >
               <SelectTrigger className="w-full md:w-[200px]">
-                <SelectValue placeholder="Sort by" />
+                <SelectValue placeholder="Ordenar por" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="newest">Newest</SelectItem>
-                <SelectItem value="price-low-high">Price: Low to High</SelectItem>
-                <SelectItem value="price-high-low">Price: High to Low</SelectItem>
-                <SelectItem value="name-a-z">Name: A to Z</SelectItem>
-                <SelectItem value="name-z-a">Name: Z to A</SelectItem>
+                <SelectItem value="newest">Más recientes</SelectItem>
+                <SelectItem value="price-low-high">Precio: Menor a Mayor</SelectItem>
+                <SelectItem value="price-high-low">Precio: Mayor a Menor</SelectItem>
+                <SelectItem value="name-a-z">Nombre: A a Z</SelectItem>
+                <SelectItem value="name-z-a">Nombre: Z a A</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -147,9 +147,9 @@ export default function Shop() {
           </div>
         ) : (
           <div className="text-center py-16">
-            <h3 className="text-2xl mb-4">No products found</h3>
+            <h3 className="text-2xl mb-4">No se encontraron productos</h3>
             <p className="text-gray-600">
-              Try a different category or check back later for new arrivals.
+              Intenta con otra categoría o vuelve más tarde para ver nuevas llegadas.
             </p>
           </div>
         )}
