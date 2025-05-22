@@ -99,10 +99,10 @@ export default function Checkout() {
       <div className="container mx-auto px-4 py-8">
         <Link href="/shop" className="inline-flex items-center text-sm mb-6 hover:text-gold">
           <ChevronLeft className="h-4 w-4 mr-1" />
-          Continue Shopping
+          Continuar Comprando
         </Link>
         
-        <h1 className="text-3xl font-bold mb-8">Checkout</h1>
+        <h1 className="text-3xl font-bold mb-8">Finalizar Compra</h1>
         
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Checkout Form */}
@@ -110,60 +110,61 @@ export default function Checkout() {
             <form onSubmit={handleSubmit}>
               <Card className="mb-6">
                 <CardHeader>
-                  <CardTitle>Shipping Information</CardTitle>
+                  <CardTitle>Información de Envío</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label htmlFor="firstName">First Name</Label>
+                      <Label htmlFor="firstName">Nombre</Label>
                       <Input id="firstName" required />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="lastName">Last Name</Label>
+                      <Label htmlFor="lastName">Apellido</Label>
                       <Input id="lastName" required />
                     </div>
                   </div>
                   
                   <div className="space-y-2">
-                    <Label htmlFor="email">Email</Label>
+                    <Label htmlFor="email">Correo Electrónico</Label>
                     <Input id="email" type="email" required />
                   </div>
                   
                   <div className="space-y-2">
-                    <Label htmlFor="phone">Phone</Label>
+                    <Label htmlFor="phone">Teléfono</Label>
                     <Input id="phone" type="tel" required />
                   </div>
                   
                   <div className="space-y-2">
-                    <Label htmlFor="address">Address</Label>
+                    <Label htmlFor="address">Dirección</Label>
                     <Input id="address" required />
                   </div>
                   
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="space-y-2">
-                      <Label htmlFor="city">City</Label>
+                      <Label htmlFor="city">Ciudad</Label>
                       <Input id="city" required />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="state">State</Label>
+                      <Label htmlFor="state">Departamento/Estado</Label>
                       <Input id="state" required />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="zip">ZIP Code</Label>
+                      <Label htmlFor="zip">Código Postal</Label>
                       <Input id="zip" required />
                     </div>
                   </div>
                   
                   <div className="space-y-2">
-                    <Label htmlFor="country">Country</Label>
-                    <Select defaultValue="US">
+                    <Label htmlFor="country">País</Label>
+                    <Select defaultValue="CO">
                       <SelectTrigger id="country">
-                        <SelectValue placeholder="Select country" />
+                        <SelectValue placeholder="Seleccionar país" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="US">United States</SelectItem>
-                        <SelectItem value="CA">Canada</SelectItem>
-                        <SelectItem value="MX">Mexico</SelectItem>
+                        <SelectItem value="CO">Colombia</SelectItem>
+                        <SelectItem value="US">Estados Unidos</SelectItem>
+                        <SelectItem value="MX">México</SelectItem>
+                        <SelectItem value="PE">Perú</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -172,11 +173,11 @@ export default function Checkout() {
               
               <Card className="mb-6">
                 <CardHeader>
-                  <CardTitle>Payment Method</CardTitle>
+                  <CardTitle>Método de Pago</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="cardNumber">Card Number</Label>
+                    <Label htmlFor="cardNumber">Número de Tarjeta</Label>
                     <div className="flex">
                       <Input id="cardNumber" placeholder="1234 5678 9012 3456" required />
                       <CreditCard className="ml-2 h-5 w-5 self-center text-gray-400" />
@@ -185,8 +186,8 @@ export default function Checkout() {
                   
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label htmlFor="expiry">Expiration Date</Label>
-                      <Input id="expiry" placeholder="MM/YY" required />
+                      <Label htmlFor="expiry">Fecha de Vencimiento</Label>
+                      <Input id="expiry" placeholder="MM/AA" required />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="cvc">CVC</Label>
@@ -195,7 +196,7 @@ export default function Checkout() {
                   </div>
                   
                   <div className="space-y-2">
-                    <Label htmlFor="nameOnCard">Name on Card</Label>
+                    <Label htmlFor="nameOnCard">Nombre en la Tarjeta</Label>
                     <Input id="nameOnCard" required />
                   </div>
                 </CardContent>
@@ -206,7 +207,7 @@ export default function Checkout() {
                 className="btn w-full py-3 bg-black text-white uppercase hover:bg-gold transition-colors duration-300"
                 disabled={isSubmitting || cart.items.length === 0}
               >
-                {isSubmitting ? "Processing Order..." : "Place Order"}
+                {isSubmitting ? "Procesando Pedido..." : "Completar Pedido"}
               </Button>
             </form>
           </div>
@@ -215,17 +216,17 @@ export default function Checkout() {
           <div className="lg:w-1/3">
             <Card>
               <CardHeader>
-                <CardTitle>Order Summary</CardTitle>
+                <CardTitle>Resumen del Pedido</CardTitle>
                 <CardDescription>
-                  {cart.items.length} {cart.items.length === 1 ? 'item' : 'items'} in your cart
+                  {cart.items.length} {cart.items.length === 1 ? 'artículo' : 'artículos'} en tu carrito
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 {cart.items.length === 0 ? (
                   <div className="text-center py-6">
-                    <p className="text-gray-500 mb-4">Your cart is empty</p>
+                    <p className="text-gray-500 mb-4">Tu carrito está vacío</p>
                     <Link href="/shop">
-                      <Button variant="outline">Continue Shopping</Button>
+                      <Button variant="outline">Continuar Comprando</Button>
                     </Link>
                   </div>
                 ) : (
@@ -252,9 +253,9 @@ export default function Checkout() {
                     </div>
                     
                     <div className="flex justify-between">
-                      <p>Shipping</p>
+                      <p>Envío</p>
                       <p className="font-medium">
-                        {shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`}
+                        {shipping === 0 ? 'Gratis' : `$${shipping.toFixed(2)}`}
                       </p>
                     </div>
                     
