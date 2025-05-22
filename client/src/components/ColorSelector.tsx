@@ -1,5 +1,5 @@
 import { Color } from "@shared/schema";
-import { ArrowUp, ArrowDown, Star, Image } from "lucide-react";
+import { ArrowUp, ArrowDown, Star } from "lucide-react";
 
 interface ColorSelectorProps {
   colors: Color[];
@@ -13,13 +13,11 @@ export default function ColorSelector({
   onSelectColor 
 }: ColorSelectorProps) {
   // Función para obtener el icono adecuado basado en el índice
-  // Adaptado para soportar cualquier número de imágenes
   const getIcon = (index: number) => {
     if (index === 0) return <ArrowUp className="h-4 w-4 text-white" />;
     if (index === 1) return <ArrowDown className="h-4 w-4 text-white" />;
     if (index === 2) return <Star className="h-4 w-4 text-white" />;
-    // Para cualquier imagen adicional, simplemente mostrar el icono de imagen
-    return <Image className="h-4 w-4 text-white" />;
+    return null;
   };
 
   return (

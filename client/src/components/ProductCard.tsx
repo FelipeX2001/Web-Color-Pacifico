@@ -35,6 +35,9 @@ export default function ProductCard({ product, colors }: ProductCardProps) {
         setCurrentImageIndex(colorIndex);
         setCurrentImageUrl(product.imageUrls[colorIndex]);
       }
+    } else if (colorIndex === 0 && product.imageUrl) {
+      // Para el primer color, mostrar la imagen principal si no hay otras
+      setCurrentImageUrl(product.imageUrl);
     }
   };
   
