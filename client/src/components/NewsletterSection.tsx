@@ -37,7 +37,7 @@ export default function NewsletterSection() {
       <div className="container mx-auto px-4 text-center">
         <h2 className="text-3xl md:text-4xl mb-4">ÚNETE A NUESTRO BOLETÍN</h2>
         <p className="subheading mb-8 max-w-xl mx-auto">
-          Suscríbete para recibir actualizaciones, acceso a ofertas exclusivas y más.
+          Inscríbete para recibir la preventa de nuestras colecciones.
         </p>
         
         <form 

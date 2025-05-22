@@ -160,6 +160,21 @@ export default function ProductPage() {
                 className="w-full h-auto object-contain"
               />
             </div>
+            
+            {/* Color Selector Below Image */}
+            <div className="mb-6">
+              <div className="flex items-center mb-2">
+                <span className="text-sm font-medium mr-2">Color</span>
+                <span className="text-sm text-gray-500">-</span>
+                <span className="text-sm text-gray-500 ml-2">Negro</span>
+              </div>
+              <ColorSelector 
+                colors={getProductColors()} 
+                selectedColorId={selectedColorId} 
+                onSelectColor={handleColorSelect} 
+              />
+            </div>
+            
             <div className="hidden">
               <button 
                 onClick={() => setSelectedImage(product.imageUrl)}
@@ -199,25 +214,11 @@ export default function ProductPage() {
               <p className="text-gray-700 mt-1">{product.description}</p>
             </div>
             
-            {/* Color Selection */}
-            <div className="mb-6">
-              <div className="flex items-center mb-2">
-                <span className="text-sm font-medium mr-2">Color</span>
-                <span className="text-sm text-gray-500">-</span>
-                <span className="text-sm text-gray-500 ml-2">Negro</span>
-              </div>
-              <ColorSelector 
-                colors={getProductColors()} 
-                selectedColorId={selectedColorId} 
-                onSelectColor={handleColorSelect} 
-              />
-            </div>
-            
             {/* Size Selection */}
             <div className="mb-6">
               <h3 className="block text-sm font-medium mb-2">TALLA</h3>
               <div className="flex flex-wrap gap-2">
-                {["XS", "S", "M", "L", "XL", "XXL"].map((size) => (
+                {["S", "M", "L", "XL"].map((size) => (
                   <button
                     key={size}
                     className={`w-10 h-10 flex items-center justify-center border ${
@@ -234,6 +235,27 @@ export default function ProductPage() {
               <p className="text-sm mt-4">
                 Camiseta efecto lavado con bolsillo y logo bordado, de algodón 100% orgánico y corte oversize.
               </p>
+            </div>
+            
+            {/* Quantity Selector */}
+            <div className="mb-6">
+              <h3 className="block text-sm font-medium mb-2">CANTIDAD</h3>
+              <div className="flex items-center border border-gray-300">
+                <button 
+                  className="px-4 py-2 text-xl border-r border-gray-300"
+                  onClick={() => handleQuantityChange('decrease')}
+                  disabled={quantity <= 1}
+                >
+                  -
+                </button>
+                <span className="flex-1 text-center py-2">{quantity}</span>
+                <button 
+                  className="px-4 py-2 text-xl border-l border-gray-300"
+                  onClick={() => handleQuantityChange('increase')}
+                >
+                  +
+                </button>
+              </div>
             </div>
             
             {/* Add to Cart Button */}
