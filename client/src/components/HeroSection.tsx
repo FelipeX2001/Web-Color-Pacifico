@@ -7,7 +7,7 @@ export default function HeroSection() {
   const isMobile = useIsMobile();
   
   return (
-    <section className="pt-20 md:pt-24">
+    <section className="pt-16 md:pt-20">
       <div className="relative h-[70vh] md:h-[80vh] overflow-hidden">
         {/* Video para móvil */}
         {isMobile && (
