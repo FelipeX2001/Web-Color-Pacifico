@@ -86,6 +86,20 @@ export default function ProductPage() {
   
   const handleColorSelect = (colorId: number) => {
     setSelectedColorId(colorId);
+    
+    // Cambiar la imagen según el color seleccionado
+    if (product && product.imageUrls && product.imageUrls.length > 0) {
+      // Obtener índice del color seleccionado para determinar qué imagen mostrar
+      const colorIndex = colors?.findIndex(c => c.id === colorId) || 0;
+      
+      if (colorIndex === 0) {
+        // Para el primer color mostrar la imagen principal
+        setSelectedImage(product.imageUrl);
+      } else if (colorIndex < product.imageUrls.length + 1) {
+        // Para otros colores mostrar la imagen correspondiente
+        setSelectedImage(product.imageUrls[colorIndex - 1]);
+      }
+    }
   };
   
   const handleQuantityChange = (action: 'increase' | 'decrease') => {
@@ -161,44 +175,16 @@ export default function ProductPage() {
               />
             </div>
             
-            {/* Color Selector Below Image */}
+            {/* Imagen Selector Buttons */}
             <div className="mb-6">
               <div className="flex items-center mb-2">
-                <span className="text-sm font-medium mr-2">Color</span>
-                <span className="text-sm text-gray-500">-</span>
-                <span className="text-sm text-gray-500 ml-2">Negro</span>
+                <span className="text-sm font-medium mr-2">Vistas del producto</span>
               </div>
               <ColorSelector 
                 colors={getProductColors()} 
                 selectedColorId={selectedColorId} 
                 onSelectColor={handleColorSelect} 
               />
-            </div>
-            
-            <div className="hidden">
-              <button 
-                onClick={() => setSelectedImage(product.imageUrl)}
-                className={`border ${selectedImage === product.imageUrl ? 'border-gold' : 'border-gray-200'}`}
-              >
-                <img 
-                  src={product.imageUrl} 
-                  alt={`${product.name} thumbnail`} 
-                  className="w-full h-24 object-contain"
-                />
-              </button>
-              {product.imageUrls && product.imageUrls.map((imgUrl, idx) => (
-                <button 
-                  key={idx} 
-                  onClick={() => setSelectedImage(imgUrl)}
-                  className={`border ${selectedImage === imgUrl ? 'border-gold' : 'border-gray-200'}`}
-                >
-                  <img 
-                    src={imgUrl} 
-                    alt={`${product.name} thumbnail ${idx + 1}`} 
-                    className="w-full h-24 object-contain"
-                  />
-                </button>
-              ))}
             </div>
           </div>
           
