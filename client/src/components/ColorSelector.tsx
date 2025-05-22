@@ -22,7 +22,7 @@ export default function ColorSelector({
 
   return (
     <div className="flex space-x-2">
-      {colors.map((color, index) => (
+      {colors.slice(0, 3).map((color, index) => (
         <button
           key={color.id}
           className={`color-option flex items-center justify-center w-7 h-7 rounded-full ${

@@ -13,7 +13,7 @@ export default function NewsletterSection() {
     
     if (!email) {
       toast({
-        title: "Email is required",
+        title: "Se requiere un email",
         variant: "destructive"
       });
       return;
@@ -24,8 +24,8 @@ export default function NewsletterSection() {
     // Simulate API call
     setTimeout(() => {
       toast({
-        title: "Thank you for subscribing!",
-        description: "You've been added to our newsletter."
+        title: "¡Gracias por suscribirte!",
+        description: "Has sido añadido a nuestra lista."
       });
       setEmail("");
       setIsSubmitting(false);
@@ -35,9 +35,9 @@ export default function NewsletterSection() {
   return (
     <section className="py-16 bg-black text-white">
       <div className="container mx-auto px-4 text-center">
-        <h2 className="text-3xl md:text-4xl mb-4">ÚNETE A NUESTRO BOLETÍN</h2>
+        <h2 className="text-3xl md:text-4xl mb-4">Incribete para recibir la preventa de nuestras colecciones</h2>
         <p className="subheading mb-8 max-w-xl mx-auto">
-          Incribete para recibir la preventa de nuestras colecciones
+          Suscríbete para recibir actualizaciones, acceso a ofertas exclusivas y más.
         </p>
         
         <form 
