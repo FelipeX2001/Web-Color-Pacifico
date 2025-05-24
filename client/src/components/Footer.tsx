@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Facebook, Instagram, Twitter, Linkedin } from "lucide-react";
+import { Instagram } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -11,16 +11,7 @@ export default function Footer() {
             <p className="text-gray-600 mb-4">Marca de ropa premium inspirada en la costa para el estilo de vida moderno.</p>
             <div className="flex space-x-4">
               <a href="#" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a href="#" className="text-gray-600 hover:text-gold transition-colors duration-300">
                 <Instagram className="h-5 w-5" />
-              </a>
-              <a href="#" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                <Twitter className="h-5 w-5" />
-              </a>
-              <a href="#" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                <Linkedin className="h-5 w-5" />
               </a>
             </div>
           </div>
