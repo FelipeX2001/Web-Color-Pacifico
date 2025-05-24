@@ -130,42 +130,175 @@ export default function ProductPage() {
   
   const isLoading = productLoading || colorsLoading;
   
-  if (isLoading) {
-    return (
-      <div className="pt-20 md:pt-24 container mx-auto px-4 py-8">
+  // Mantenemos la estructura completa incluso durante la carga
+  // pero mostramos skeletons en los lugares apropiados
+  const renderProductContent = () => {
+    if (isLoading) {
+      return (
         <div className="flex flex-col md:flex-row gap-8">
           <div className="md:w-1/2">
-            <Skeleton className="h-[500px] w-full" />
-            <div className="grid grid-cols-4 gap-2 mt-4">
-              {[...Array(4)].map((_, i) => (
-                <Skeleton key={i} className="h-24 w-full" />
-              ))}
+            <div className="mb-4 flex items-center justify-center" style={{ minHeight: "500px" }}>
+              <Skeleton className="h-[500px] w-full aspect-square object-contain" />
+            </div>
+            <div className="mb-6">
+              <div className="flex items-center mb-2">
+                <span className="text-sm font-medium mr-2">Vistas del producto</span>
+              </div>
+              <div className="flex space-x-2">
+                {[...Array(3)].map((_, i) => (
+                  <Skeleton key={i} className="w-7 h-7 rounded-full" />
+                ))}
+              </div>
             </div>
           </div>
-          <div className="md:w-1/2 space-y-4">
-            <Skeleton className="h-10 w-3/4" />
-            <Skeleton className="h-6 w-1/3" />
-            <Skeleton className="h-28 w-full" />
-            <Skeleton className="h-10 w-full" />
-            <Skeleton className="h-10 w-full" />
-            <Skeleton className="h-12 w-full" />
+          
+          <div className="md:w-1/2">
+            <Skeleton className="h-8 w-3/4 mb-2" />
+            <Skeleton className="h-6 w-1/3 mb-6" />
+            
+            <Skeleton className="h-20 w-full mb-6" />
+            
+            <div className="mb-6">
+              <Skeleton className="h-6 w-1/4 mb-2" />
+              <div className="flex flex-wrap gap-2">
+                {["S", "M", "L", "XL"].map((_, i) => (
+                  <Skeleton key={i} className="w-10 h-10" />
+                ))}
+              </div>
+            </div>
+            
+            <div className="mb-6">
+              <Skeleton className="h-6 w-1/4 mb-2" />
+              <Skeleton className="h-10 w-full" />
+            </div>
+            
+            <Skeleton className="h-12 w-full mb-6" />
+            
+            <div className="mt-6 pt-6 border-t border-gray-200 space-y-4">
+              <Skeleton className="h-6 w-full" />
+              <Skeleton className="h-6 w-full" />
+            </div>
+          </div>
+        </div>
+      );
+    }
+    
+    if (!product) {
+      return (
+        <div className="text-center py-16">
+          <h1 className="text-3xl font-bold mb-4">Producto No Encontrado</h1>
+          <p className="mb-8">El producto que buscas no existe o ha sido eliminado.</p>
+          <Link href="/shop">
+            <Button>Continuar Comprando</Button>
+          </Link>
+        </div>
+      );
+    }
+    
+    return (
+      <div className="flex flex-col md:flex-row gap-8">
+        {/* Product Images */}
+        <div className="md:w-1/2">
+          <div className="mb-4">
+            <img 
+              src={selectedImage} 
+              alt={product.name} 
+              className="w-full h-auto object-contain"
+            />
+          </div>
+          
+          {/* Imagen Selector Buttons */}
+          <div className="mb-6">
+            <div className="flex items-center mb-2">
+              <span className="text-sm font-medium mr-2">Vistas del producto</span>
+            </div>
+            <ColorSelector 
+              colors={getProductColors()} 
+              selectedColorId={selectedColorId} 
+              onSelectColor={handleColorSelect} 
+            />
+          </div>
+        </div>
+        
+        {/* Product Info */}
+        <div className="md:w-1/2">
+          <h1 className="text-2xl font-bold tracking-wide uppercase mb-2">{product.name}</h1>
+          <p className="text-2xl mb-6">${parseInt(product.price).toLocaleString()}</p>
+          
+          <div className="mb-6">
+            <p className="text-gray-700">
+              Camiseta efecto lavado con bolsillo y logo bordado, de algodón 100% orgánico y corte oversize.
+            </p>
+            <p className="text-gray-700 mt-1">{product.description}</p>
+          </div>
+          
+          {/* Size Selection */}
+          <div className="mb-6">
+            <h3 className="block text-sm font-medium mb-2">TALLA</h3>
+            <div className="flex flex-wrap gap-2">
+              {["S", "M", "L", "XL"].map((size) => (
+                <button
+                  key={size}
+                  className={`w-10 h-10 flex items-center justify-center border ${
+                    selectedSize === size 
+                      ? 'bg-black text-white border-black' 
+                      : 'border-gray-300 hover:border-black'
+                  }`}
+                  onClick={() => setSelectedSize(size)}
+                >
+                  {size}
+                </button>
+              ))}
+            </div>
+            <p className="text-sm mt-4">
+              Camiseta efecto lavado con bolsillo y logo bordado, de algodón 100% orgánico y corte oversize.
+            </p>
+          </div>
+          
+          {/* Quantity Selector */}
+          <div className="mb-6">
+            <h3 className="block text-sm font-medium mb-2">CANTIDAD</h3>
+            <div className="flex items-center border border-gray-300">
+              <button 
+                className="px-4 py-2 text-xl border-r border-gray-300"
+                onClick={() => handleQuantityChange('decrease')}
+                disabled={quantity <= 1}
+              >
+                -
+              </button>
+              <span className="flex-1 text-center py-2">{quantity}</span>
+              <button 
+                className="px-4 py-2 text-xl border-l border-gray-300"
+                onClick={() => handleQuantityChange('increase')}
+              >
+                +
+              </button>
+            </div>
+          </div>
+          
+          {/* Add to Cart Button */}
+          <Button 
+            className="w-full py-4 bg-black text-white uppercase mb-6 hover:bg-opacity-90 transition-all duration-300 font-medium tracking-wider"
+            onClick={handleAddToCart}
+          >
+            AGREGAR AL CARRITO
+          </Button>
+          
+          {/* Additional Information */}
+          <div className="mt-6 pt-6 border-t border-gray-200 space-y-4">
+            <div className="flex items-center">
+              <span className="font-medium mr-2">Material:</span>
+              <span>Algodón peruano 310</span>
+            </div>
+            <div className="flex items-center">
+              <span className="font-medium mr-2">Envío:</span>
+              <span className="text-green-600">Gratis a todo el país</span>
+            </div>
           </div>
         </div>
       </div>
     );
-  }
-  
-  if (!product) {
-    return (
-      <div className="pt-20 md:pt-24 container mx-auto px-4 py-16 text-center">
-        <h1 className="text-3xl font-bold mb-4">Producto No Encontrado</h1>
-        <p className="mb-8">El producto que buscas no existe o ha sido eliminado.</p>
-        <Link href="/shop">
-          <Button>Continuar Comprando</Button>
-        </Link>
-      </div>
-    );
-  }
+  };
   
   return (
     <div className="pt-20 md:pt-24">
@@ -175,107 +308,7 @@ export default function ProductPage() {
           Volver a la Tienda
         </Link>
         
-        <div className="flex flex-col md:flex-row gap-8">
-          {/* Product Images */}
-          <div className="md:w-1/2">
-            <div className="mb-4">
-              <img 
-                src={selectedImage} 
-                alt={product.name} 
-                className="w-full h-auto object-contain"
-              />
-            </div>
-            
-            {/* Imagen Selector Buttons */}
-            <div className="mb-6">
-              <div className="flex items-center mb-2">
-                <span className="text-sm font-medium mr-2">Vistas del producto</span>
-              </div>
-              <ColorSelector 
-                colors={getProductColors()} 
-                selectedColorId={selectedColorId} 
-                onSelectColor={handleColorSelect} 
-              />
-            </div>
-          </div>
-          
-          {/* Product Info */}
-          <div className="md:w-1/2">
-            <h1 className="text-2xl font-bold tracking-wide uppercase mb-2">{product.name}</h1>
-            <p className="text-2xl mb-6">${parseInt(product.price).toLocaleString()}</p>
-            
-            <div className="mb-6">
-              <p className="text-gray-700">
-                Camiseta efecto lavado con bolsillo y logo bordado, de algodón 100% orgánico y corte oversize.
-              </p>
-              <p className="text-gray-700 mt-1">{product.description}</p>
-            </div>
-            
-            {/* Size Selection */}
-            <div className="mb-6">
-              <h3 className="block text-sm font-medium mb-2">TALLA</h3>
-              <div className="flex flex-wrap gap-2">
-                {["S", "M", "L", "XL"].map((size) => (
-                  <button
-                    key={size}
-                    className={`w-10 h-10 flex items-center justify-center border ${
-                      selectedSize === size 
-                        ? 'bg-black text-white border-black' 
-                        : 'border-gray-300 hover:border-black'
-                    }`}
-                    onClick={() => setSelectedSize(size)}
-                  >
-                    {size}
-                  </button>
-                ))}
-              </div>
-              <p className="text-sm mt-4">
-                Camiseta efecto lavado con bolsillo y logo bordado, de algodón 100% orgánico y corte oversize.
-              </p>
-            </div>
-            
-            {/* Quantity Selector */}
-            <div className="mb-6">
-              <h3 className="block text-sm font-medium mb-2">CANTIDAD</h3>
-              <div className="flex items-center border border-gray-300">
-                <button 
-                  className="px-4 py-2 text-xl border-r border-gray-300"
-                  onClick={() => handleQuantityChange('decrease')}
-                  disabled={quantity <= 1}
-                >
-                  -
-                </button>
-                <span className="flex-1 text-center py-2">{quantity}</span>
-                <button 
-                  className="px-4 py-2 text-xl border-l border-gray-300"
-                  onClick={() => handleQuantityChange('increase')}
-                >
-                  +
-                </button>
-              </div>
-            </div>
-            
-            {/* Add to Cart Button */}
-            <Button 
-              className="w-full py-4 bg-black text-white uppercase mb-6 hover:bg-opacity-90 transition-all duration-300 font-medium tracking-wider"
-              onClick={handleAddToCart}
-            >
-              AGREGAR AL CARRITO
-            </Button>
-            
-            {/* Additional Information */}
-            <div className="mt-6 pt-6 border-t border-gray-200 space-y-4">
-              <div className="flex items-center">
-                <span className="font-medium mr-2">Material:</span>
-                <span>Algodón peruano 310</span>
-              </div>
-              <div className="flex items-center">
-                <span className="font-medium mr-2">Envío:</span>
-                <span className="text-green-600">Gratis a todo el país</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        {renderProductContent()}
         
         {/* Related Products */}
         {!relatedLoading && relatedProducts && relatedProducts.length > 0 && (
