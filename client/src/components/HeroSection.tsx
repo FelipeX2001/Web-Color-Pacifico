@@ -39,12 +39,12 @@ export default function HeroSection() {
         
         <div className="absolute inset-0 bg-black bg-opacity-60 flex flex-col items-center justify-center text-white px-4">
           <motion.h2 
-            className="text-4xl md:text-6xl mb-4 text-center"
+            className="text-4xl md:text-6xl mb-4 text-center font-sans"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            COLECCIÓN VERANO
+            COLECCION VERANO
           </motion.h2>
           <motion.p 
             className="subheading text-lg md:text-xl mb-6 text-center max-w-xl"

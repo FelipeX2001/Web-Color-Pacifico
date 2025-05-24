@@ -29,7 +29,7 @@ export default function ColorSelector({
             selectedColorId === color.id ? 'ring-2 ring-gold' : ''
           }`}
           style={{ backgroundColor: "#000" }}
-          onClick={() => onSelectColor(color.id)}
+          onMouseEnter={() => onSelectColor(color.id)}
           aria-label={`Ver perspectiva ${index + 1} de la prenda`}
           title={`Vista ${index + 1}`}
         >

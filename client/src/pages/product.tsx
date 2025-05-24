@@ -282,16 +282,21 @@ export default function ProductPage() {
           <div className="mt-16">
             <h2 className="text-2xl font-bold mb-8">También Te Puede Gustar</h2>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              {relatedProducts.slice(0, 4).map((relatedProduct) => (
-                <ProductCard 
-                  key={relatedProduct.id} 
-                  product={{
-                    ...relatedProduct,
-                    imageUrls: relatedProduct.imageUrls || []
-                  }} 
-                  colors={colors || []} 
-                />
-              ))}
+              {relatedProducts.slice(0, 4).map((relatedProduct) => {
+                // Filtrar los colores para mostrar solo la cantidad necesaria según las imágenes disponibles
+                const productColors = (colors || []).slice(0, (relatedProduct.imageUrls?.length || 0));
+                
+                return (
+                  <ProductCard 
+                    key={relatedProduct.id} 
+                    product={{
+                      ...relatedProduct,
+                      imageUrls: relatedProduct.imageUrls || []
+                    }} 
+                    colors={productColors} 
+                  />
+                );
+              })}
             </div>
           </div>
         )}
