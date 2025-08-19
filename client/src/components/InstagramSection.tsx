@@ -1,25 +1,26 @@
 import { Instagram } from "lucide-react";
+import comingSoonImage from "@assets/generated_images/Coming_soon_Instagram_preview_a8c478f2.png";
 
 const instagramPosts = [
   {
     id: 1,
-    imageUrl: "https://images.unsplash.com/photo-1545291730-faff8ca1d4b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=600",
-    altText: "Instagram post - Person wearing Color Pacifico at the beach"
+    imageUrl: comingSoonImage,
+    altText: "Próximamente - Color Pacifico Instagram"
   },
   {
     id: 2,
-    imageUrl: "https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=600",
-    altText: "Instagram post - Lifestyle shot of Color Pacifico clothing"
+    imageUrl: comingSoonImage,
+    altText: "Próximamente - Color Pacifico Instagram"
   },
   {
     id: 3,
-    imageUrl: "https://images.unsplash.com/photo-1495385794356-15371f348c31?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=600",
-    altText: "Instagram post - Sunset view with Color Pacifico apparel"
+    imageUrl: comingSoonImage,
+    altText: "Próximamente - Color Pacifico Instagram"
   },
   {
     id: 4,
-    imageUrl: "https://images.pexels.com/photos/1021693/pexels-photo-1021693.jpeg?auto=compress&cs=tinysrgb&w=600&h=600",
-    altText: "Instagram post - Beach lifestyle with Color Pacifico"
+    imageUrl: comingSoonImage,
+    altText: "Próximamente - Color Pacifico Instagram"
   }
 ];
 
@@ -47,7 +48,7 @@ export default function InstagramSection() {
         
         <div className="text-center mt-8">
           <a 
-            href="https://instagram.com" 
+            href="https://www.instagram.com/colorpacifico" 
             target="_blank" 
             rel="noopener noreferrer" 
             className="text-black hover:text-gold transition-colors duration-300 flex items-center justify-center"
