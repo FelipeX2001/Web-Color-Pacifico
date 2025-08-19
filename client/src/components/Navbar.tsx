@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, Search, User, ShoppingBag, X } from "lucide-react";
+import { useCountdown } from "@/contexts/CountdownContext";
 
 interface NavbarProps {
   toggleCart: () => void;
@@ -11,6 +12,7 @@ interface NavbarProps {
 export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [location] = useLocation();
+  const { isLaunched } = useCountdown();
   
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -46,13 +48,14 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
             >
               Inicio
             </Link>
-            <Link 
-              href="/shop" 
-              className={`nav-item text-white hover:text-gold transition-colors duration-300 ${location.startsWith('/shop') ? 'text-gold' : ''}`}
-            >
-              Tienda
-            </Link>
-
+            {isLaunched && (
+              <Link 
+                href="/shop" 
+                className={`nav-item text-white hover:text-gold transition-colors duration-300 ${location.startsWith('/shop') ? 'text-gold' : ''}`}
+              >
+                Tienda
+              </Link>
+            )}
             <Link 
               href="/about" 
               className={`nav-item text-white hover:text-gold transition-colors duration-300 ${location === '/about' ? 'text-gold' : ''}`}
@@ -97,14 +100,15 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
           >
             Inicio
           </Link>
-          <Link 
-            href="/shop" 
-            className="block py-2 text-black hover:text-gold transition-colors duration-300"
-            onClick={closeMobileMenu}
-          >
-            Tienda
-          </Link>
-
+          {isLaunched && (
+            <Link 
+              href="/shop" 
+              className="block py-2 text-black hover:text-gold transition-colors duration-300"
+              onClick={closeMobileMenu}
+            >
+              Tienda
+            </Link>
+          )}
           <Link 
             href="/about" 
             className="block py-2 text-black hover:text-gold transition-colors duration-300"

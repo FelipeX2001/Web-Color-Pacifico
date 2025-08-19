@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { useRoute } from "wouter";
+import { useRoute, Link } from "wouter";
 import ProductCard from "@/components/ProductCard";
 import NewsletterSection from "@/components/NewsletterSection";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Button } from "@/components/ui/button";
+import { useCountdown } from "@/contexts/CountdownContext";
 import { 
   Select, 
   SelectContent, 
@@ -15,6 +17,7 @@ import {
 export default function Shop() {
   const [, params] = useRoute('/shop/:category');
   const categorySlug = params?.category;
+  const { isLaunched } = useCountdown();
   
   const [sortOption, setSortOption] = useState("newest");
   
@@ -69,6 +72,28 @@ export default function Shop() {
         return productsCopy;
     }
   };
+  
+  // Show coming soon message if countdown is active
+  if (!isLaunched) {
+    return (
+      <div className="pt-20 md:pt-24 min-h-screen flex items-center justify-center">
+        <div className="container mx-auto px-4 text-center">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">PRÓXIMAMENTE</h1>
+          <p className="text-xl text-gray-600 mb-8">
+            Nuestra tienda estará disponible después del evento de lanzamiento
+          </p>
+          <p className="text-lg text-gray-700 mb-8">
+            <strong>23 de agosto del 2025 a las 8:00 PM</strong>
+          </p>
+          <Link href="/">
+            <Button className="btn bg-gold text-white px-8 py-3 uppercase tracking-wider hover:bg-opacity-90 transition-colors duration-300">
+              Volver al Inicio
+            </Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
   
   return (
     <div className="pt-20 md:pt-24">

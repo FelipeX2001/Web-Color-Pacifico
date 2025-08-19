@@ -14,6 +14,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useCart } from "@/hooks/useCart";
 import { useToast } from "@/hooks/use-toast";
+import { useCountdown } from "@/contexts/CountdownContext";
 import ColorSelector from "@/components/ColorSelector";
 import NewsletterSection from "@/components/NewsletterSection";
 import ProductCard from "@/components/ProductCard";
@@ -23,6 +24,7 @@ export default function ProductPage() {
   const [, params] = useRoute('/product/:slug');
   const { toast } = useToast();
   const { addToCart } = useCart();
+  const { isLaunched } = useCountdown();
   
   const [quantity, setQuantity] = useState(1);
   const [selectedColorId, setSelectedColorId] = useState(0);
@@ -299,6 +301,28 @@ export default function ProductPage() {
       </div>
     );
   };
+  
+  // Show coming soon message if countdown is active
+  if (!isLaunched) {
+    return (
+      <div className="pt-20 md:pt-24 min-h-screen flex items-center justify-center">
+        <div className="container mx-auto px-4 text-center">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">PRÓXIMAMENTE</h1>
+          <p className="text-xl text-gray-600 mb-8">
+            Nuestros productos estarán disponibles después del evento de lanzamiento
+          </p>
+          <p className="text-lg text-gray-700 mb-8">
+            <strong>23 de agosto del 2025 a las 8:00 PM</strong>
+          </p>
+          <Link href="/">
+            <Button className="btn bg-gold text-white px-8 py-3 uppercase tracking-wider hover:bg-opacity-90 transition-colors duration-300">
+              Volver al Inicio
+            </Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
   
   return (
     <div className="pt-20 md:pt-24">

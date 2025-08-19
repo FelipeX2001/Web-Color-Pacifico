@@ -10,7 +10,7 @@ export default function Footer() {
             <h3 className="text-xl mb-4">COLOR PACIFICO</h3>
             <p className="text-gray-600 mb-4">Marca de ropa premium inspirada en la costa para el estilo de vida moderno.</p>
             <div className="flex space-x-4">
-              <a href="#" className="text-gray-600 hover:text-gold transition-colors duration-300">
+              <a href="https://www.instagram.com/colorpacifico" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-gold transition-colors duration-300">
                 <Instagram className="h-5 w-5" />
               </a>
             </div>

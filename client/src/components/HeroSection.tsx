@@ -1,57 +1,12 @@
-import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useCountdown } from "@/contexts/CountdownContext";
 
 export default function HeroSection() {
   const isMobile = useIsMobile();
-  const [timeRemaining, setTimeRemaining] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0
-  });
-  const [isLaunched, setIsLaunched] = useState(false);
-  
-  useEffect(() => {
-    // Fecha de lanzamiento: 23 de agosto 2025, 00:00 (Colombia UTC-5)
-    const launchDate = new Date('2025-08-23T05:00:00Z'); // UTC time (Colombia UTC-5 = UTC+5 for 00:00)
-    
-    const calculateTimeRemaining = () => {
-      const now = new Date();
-      const difference = launchDate.getTime() - now.getTime();
-      
-      if (difference <= 0) {
-        setIsLaunched(true);
-        return { days: 0, hours: 0, minutes: 0, seconds: 0 };
-      }
-      
-      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((difference % (1000 * 60)) / 1000);
-      
-      return { days, hours, minutes, seconds };
-    };
-    
-    // Calcular inmediatamente
-    setTimeRemaining(calculateTimeRemaining());
-    
-    // Actualizar cada segundo
-    const interval = setInterval(() => {
-      const remaining = calculateTimeRemaining();
-      setTimeRemaining(remaining);
-      
-      if (remaining.days === 0 && remaining.hours === 0 && 
-          remaining.minutes === 0 && remaining.seconds === 0) {
-        setIsLaunched(true);
-        clearInterval(interval);
-      }
-    }, 1000);
-    
-    return () => clearInterval(interval);
-  }, []);
+  const { isLaunched, timeRemaining } = useCountdown();
   
   return (
     <section className="pt-16 md:pt-20">
