@@ -1,5 +1,5 @@
 import { Instagram } from "lucide-react";
-import comingSoonImage from "@assets/generated_images/Coming_soon_Instagram_preview_a8c478f2.png";
+import comingSoonImage from "@assets/generated_images/Vertical_coming_soon_preview_6d0a1a6d.png";
 
 const instagramPosts = [
   {
