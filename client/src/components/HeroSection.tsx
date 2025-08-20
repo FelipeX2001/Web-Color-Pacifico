@@ -3,23 +3,13 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useCountdown } from "@/contexts/CountdownContext";
-import { useScroll } from "@/contexts/ScrollContext";
 
 export default function HeroSection() {
   const isMobile = useIsMobile();
   const { isLaunched, timeRemaining } = useCountdown();
-  const { isHeroVisible } = useScroll();
   
   return (
-    <motion.section 
-      className="pt-16 md:pt-20"
-      initial={{ opacity: 1, y: 0 }}
-      animate={{ 
-        opacity: isHeroVisible ? 1 : 0,
-        y: isHeroVisible ? 0 : -20
-      }}
-      transition={{ duration: 0.3, ease: "easeInOut" }}
-    >
+    <section className="pt-14 md:pt-16">
       <div className="relative h-[70vh] md:h-[80vh] overflow-hidden">
         {/* Video para móvil */}
         {isMobile && (
@@ -114,6 +104,6 @@ export default function HeroSection() {
           )}
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

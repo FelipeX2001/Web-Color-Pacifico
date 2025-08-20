@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, Search, User, ShoppingBag, X } from "lucide-react";
 import { useCountdown } from "@/contexts/CountdownContext";
+import { useScroll } from "@/contexts/ScrollContext";
 
 interface NavbarProps {
   toggleCart: () => void;
@@ -13,6 +14,7 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [location] = useLocation();
   const { isLaunched } = useCountdown();
+  const { isHeroVisible } = useScroll();
   
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -23,9 +25,9 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
   };
   
   return (
-    <header className={`fixed w-full bg-black z-50 transition-all duration-300 ${scrolled ? 'shadow-sm' : ''}`}>
+    <header className={`fixed w-full bg-black z-50 transition-all duration-300 ${scrolled ? 'shadow-sm' : ''} ${isHeroVisible ? 'translate-y-0' : '-translate-y-full'}`}>
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16 md:h-20">
+        <div className="flex items-center justify-between h-14 md:h-16">
           {/* Mobile menu button */}
           <button 
             className="md:hidden"
@@ -45,7 +47,7 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
               }
             }}
           >
-            <img src="/logo/logo_blanco.jpg" alt="Color Pacifico" className="h-16 md:h-20 inline-block" />
+            <img src="/logo/logo_blanco.jpg" alt="Color Pacifico" className="h-12 md:h-14 inline-block" />
           </Link>
           
           {/* Desktop Navigation */}
