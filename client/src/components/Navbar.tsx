@@ -47,7 +47,7 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
               }
             }}
           >
-            <img src="/logo/logo_blanco.jpg" alt="Color Pacifico" className="h-12 md:h-14 inline-block" />
+            <img src="/logo/logo_blanco.jpg" alt="Color Pacifico" className="h-8 md:h-10 inline-block" />
           </Link>
           
           {/* Desktop Navigation */}
