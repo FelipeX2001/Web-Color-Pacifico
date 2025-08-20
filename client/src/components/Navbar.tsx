@@ -36,8 +36,16 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
           </button>
           
           {/* Logo */}
-          <Link href="/" className="flex-1 md:flex-initial text-center md:text-left">
-            <img src="/logo/logo_blanco.jpg" alt="Color Pacifico" className="h-12 md:h-14 inline-block" />
+          <Link 
+            href="/" 
+            className="flex-1 md:flex-initial text-center md:text-left"
+            onClick={() => {
+              if (location === '/') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            }}
+          >
+            <img src="/logo/logo_blanco.jpg" alt="Color Pacifico" className="h-16 md:h-20 inline-block" />
           </Link>
           
           {/* Desktop Navigation */}
@@ -45,6 +53,11 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
             <Link 
               href="/" 
               className={`nav-item text-white hover:text-gold transition-colors duration-300 ${location === '/' ? 'text-gold' : ''}`}
+              onClick={() => {
+                if (location === '/') {
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+              }}
             >
               Inicio
             </Link>
@@ -52,6 +65,11 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
               <Link 
                 href="/shop" 
                 className={`nav-item text-white hover:text-gold transition-colors duration-300 ${location.startsWith('/shop') ? 'text-gold' : ''}`}
+                onClick={() => {
+                  if (location.startsWith('/shop')) {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                }}
               >
                 Tienda
               </Link>
@@ -59,12 +77,22 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
             <Link 
               href="/about" 
               className={`nav-item text-white hover:text-gold transition-colors duration-300 ${location === '/about' ? 'text-gold' : ''}`}
+              onClick={() => {
+                if (location === '/about') {
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+              }}
             >
               Nosotros
             </Link>
             <Link 
               href="/contact" 
               className={`nav-item text-white hover:text-gold transition-colors duration-300 ${location === '/contact' ? 'text-gold' : ''}`}
+              onClick={() => {
+                if (location === '/contact') {
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+              }}
             >
               Contacto
             </Link>
@@ -96,7 +124,12 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
           <Link 
             href="/" 
             className="block py-2 text-black hover:text-gold transition-colors duration-300"
-            onClick={closeMobileMenu}
+            onClick={() => {
+              closeMobileMenu();
+              if (location === '/') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            }}
           >
             Inicio
           </Link>
@@ -104,7 +137,12 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
             <Link 
               href="/shop" 
               className="block py-2 text-black hover:text-gold transition-colors duration-300"
-              onClick={closeMobileMenu}
+              onClick={() => {
+                closeMobileMenu();
+                if (location.startsWith('/shop')) {
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+              }}
             >
               Tienda
             </Link>
@@ -112,14 +150,24 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
           <Link 
             href="/about" 
             className="block py-2 text-black hover:text-gold transition-colors duration-300"
-            onClick={closeMobileMenu}
+            onClick={() => {
+              closeMobileMenu();
+              if (location === '/about') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            }}
           >
             Nosotros
           </Link>
           <Link 
             href="/contact" 
             className="block py-2 text-black hover:text-gold transition-colors duration-300"
-            onClick={closeMobileMenu}
+            onClick={() => {
+              closeMobileMenu();
+              if (location === '/contact') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            }}
           >
             Contacto
           </Link>

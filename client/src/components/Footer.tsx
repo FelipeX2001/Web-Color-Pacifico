@@ -7,7 +7,9 @@ export default function Footer() {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           <div>
-            <h3 className="text-xl mb-4">COLOR PACIFICO</h3>
+            <Link href="/" className="block mb-4">
+              <img src="/logo/logo_negro.jpg" alt="Color Pacifico" className="h-12" />
+            </Link>
             <p className="text-gray-600 mb-4">Marca de ropa premium inspirada en la costa para el estilo de vida moderno.</p>
             <div className="flex space-x-4">
               <a href="https://www.instagram.com/colorpacifico" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-gold transition-colors duration-300">
