@@ -63,7 +63,7 @@ export default function Home() {
                 {/* Event Details */}
                 <div className="order-1 md:order-2 space-y-6">
                   <div>
-                    <h3 className="text-2xl font-bold mb-2">Sábado 23 | Hora: 8:00 PM</h3>
+                    <h3 className="text-2xl font-bold mb-2">Sábado 30 | Hora: 8:00 PM</h3>
                   </div>
                   
                   <div>

@@ -22,8 +22,8 @@ export function CountdownProvider({ children }: { children: ReactNode }) {
   const [isLaunched, setIsLaunched] = useState(false);
   
   useEffect(() => {
-    // Fecha de lanzamiento: 23 de agosto 2025, 20:00 (8:00 PM) (Colombia UTC-5)
-    const launchDate = new Date('2025-08-24T01:00:00Z'); // UTC time (Colombia UTC-5 = UTC+5 for 20:00)
+    // Fecha de lanzamiento: 30 de agosto 2025, 20:00 (8:00 PM) (Colombia UTC-5)
+    const launchDate = new Date('2025-08-31T01:00:00Z'); // UTC time (Colombia UTC-5 = UTC+5 for 20:00)
     
     const calculateTimeRemaining = () => {
       const now = new Date();

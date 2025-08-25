@@ -83,7 +83,7 @@ export default function Shop() {
             Nuestra tienda estará disponible después del evento de lanzamiento
           </p>
           <p className="text-lg text-gray-700 mb-8">
-            <strong>23 de agosto del 2025 a las 8:00 PM</strong>
+            <strong>30 de agosto del 2025 a las 8:00 PM</strong>
           </p>
           <Link href="/">
             <Button className="btn bg-gold text-white px-8 py-3 uppercase tracking-wider hover:bg-opacity-90 transition-colors duration-300">

@@ -54,7 +54,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            Una colección que te conecta con lo natural, lo libre y lo nuestro, disponible a partir del 23 de agosto del 2025
+            Una colección que te conecta con lo natural, lo libre y lo nuestro, disponible a partir del 30 de agosto del 2025
           </motion.p>
           
           {!isLaunched ? (
