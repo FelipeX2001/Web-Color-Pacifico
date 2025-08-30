@@ -182,31 +182,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
   
   const applyDiscountCode = async (code: string): Promise<boolean> => {
     try {
-      const response = await apiRequest('/api/discount/validate', {
-        method: 'POST',
-        body: JSON.stringify({ code }),
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
+      const response = await apiRequest('POST', '/api/discount/validate', { code });
       
-      if (response.ok) {
-        const validDiscountCode = await response.json();
-        setDiscountCode(validDiscountCode);
-        toast({
-          title: "Código aplicado",
-          description: `¡Descuento de $${Number(validDiscountCode.discountAmount).toLocaleString()} aplicado!`,
-        });
-        return true;
-      } else {
-        const error = await response.json();
-        toast({
-          title: "Código inválido",
-          description: error.message || "El código de descuento no es válido",
-          variant: "destructive",
-        });
-        return false;
-      }
+      const validDiscountCode = await response.json();
+      setDiscountCode(validDiscountCode);
+      toast({
+        title: "Código aplicado",
+        description: `¡Descuento de $${Number(validDiscountCode.discountAmount).toLocaleString()} aplicado!`,
+      });
+      return true;
     } catch (error) {
       console.error('Failed to apply discount code:', error);
       toast({
