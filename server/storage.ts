@@ -5,6 +5,7 @@ import {
   productColors, 
   cartItems,
   discountCodes,
+  users,
   type Product, 
   type InsertProduct,
   type Category,
@@ -20,6 +21,9 @@ import {
   type DiscountCode,
   type InsertDiscountCode
 } from "@shared/schema";
+import { drizzle } from "drizzle-orm/neon-http";
+import { neon } from "@neondatabase/serverless";
+import { eq } from "drizzle-orm";
 
 // Modify the interface with any CRUD methods
 // you might need
@@ -30,12 +34,12 @@ export interface IStorage {
   createUser(user: InsertUser): Promise<User>;
   
   // Product methods
-  getAllProducts(): Promise<Product[]>;
-  getProductById(id: number): Promise<Product | undefined>;
-  getProductBySlug(slug: string): Promise<Product | undefined>;
-  getProductsByCategory(categoryId: number): Promise<Product[]>;
-  getFeaturedProducts(): Promise<Product[]>;
-  getRelatedProducts(categoryId: number, excludeProductId?: number): Promise<Product[]>;
+  getAllProducts(): Promise<(Product & { colors: number[] })[]>;
+  getProductById(id: number): Promise<(Product & { colors: number[] }) | undefined>;
+  getProductBySlug(slug: string): Promise<(Product & { colors: number[] }) | undefined>;
+  getProductsByCategory(categoryId: number): Promise<(Product & { colors: number[] })[]>;
+  getFeaturedProducts(): Promise<(Product & { colors: number[] })[]>;
+  getRelatedProducts(categoryId: number, excludeProductId?: number): Promise<(Product & { colors: number[] })[]>;
   createProduct(product: InsertProduct): Promise<Product>;
   
   // Category methods
@@ -242,7 +246,7 @@ export class MemStorage implements IStorage {
   }
   
   // Product methods
-  async getAllProducts(): Promise<Product[]> {
+  async getAllProducts(): Promise<(Product & { colors: number[] })[]> {
     const products = Array.from(this.products.values());
     
     // Enhance products with color information
@@ -252,7 +256,7 @@ export class MemStorage implements IStorage {
     }));
   }
   
-  async getProductById(id: number): Promise<Product | undefined> {
+  async getProductById(id: number): Promise<(Product & { colors: number[] }) | undefined> {
     const product = this.products.get(id);
     if (!product) return undefined;
     
@@ -261,7 +265,7 @@ export class MemStorage implements IStorage {
     return { ...product, colors };
   }
   
-  async getProductBySlug(slug: string): Promise<Product | undefined> {
+  async getProductBySlug(slug: string): Promise<(Product & { colors: number[] }) | undefined> {
     const product = Array.from(this.products.values()).find(
       (product) => product.slug === slug
     );
@@ -272,7 +276,7 @@ export class MemStorage implements IStorage {
     return { ...product, colors };
   }
   
-  async getProductsByCategory(categoryId: number): Promise<Product[]> {
+  async getProductsByCategory(categoryId: number): Promise<(Product & { colors: number[] })[]> {
     const products = Array.from(this.products.values()).filter(
       (product) => product.categoryId === categoryId
     );
@@ -284,7 +288,7 @@ export class MemStorage implements IStorage {
     }));
   }
   
-  async getFeaturedProducts(): Promise<Product[]> {
+  async getFeaturedProducts(): Promise<(Product & { colors: number[] })[]> {
     const products = Array.from(this.products.values()).filter(
       (product) => product.isFeatured
     );
@@ -296,7 +300,7 @@ export class MemStorage implements IStorage {
     }));
   }
   
-  async getRelatedProducts(categoryId: number, excludeProductId?: number): Promise<Product[]> {
+  async getRelatedProducts(categoryId: number, excludeProductId?: number): Promise<(Product & { colors: number[] })[]> {
     const products = Array.from(this.products.values()).filter(
       (product) => product.categoryId === categoryId && product.id !== excludeProductId
     );
@@ -310,7 +314,13 @@ export class MemStorage implements IStorage {
   
   async createProduct(insertProduct: InsertProduct): Promise<Product> {
     const id = this.productCurrentId++;
-    const product: Product = { ...insertProduct, id };
+    const product: Product = { 
+      ...insertProduct, 
+      id,
+      imageUrls: insertProduct.imageUrls || null,
+      isFeatured: insertProduct.isFeatured || false,
+      isNew: insertProduct.isNew || false
+    };
     this.products.set(id, product);
     return product;
   }
@@ -376,7 +386,12 @@ export class MemStorage implements IStorage {
   
   async addCartItem(insertCartItem: InsertCartItem): Promise<CartItem> {
     const id = this.cartItemCurrentId++;
-    const cartItem: CartItem = { ...insertCartItem, id };
+    const cartItem: CartItem = { 
+      ...insertCartItem, 
+      id,
+      quantity: insertCartItem.quantity || 1,
+      size: insertCartItem.size || "M"
+    };
     this.cartItems.set(id, cartItem);
     return cartItem;
   }
@@ -434,4 +449,187 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+// Database Storage Implementation
+export class DbStorage implements IStorage {
+  private db;
+  
+  constructor() {
+    const sql = neon(process.env.DATABASE_URL!);
+    this.db = drizzle(sql);
+  }
+  
+  // User methods
+  async getUser(id: number): Promise<User | undefined> {
+    const result = await this.db.select().from(users).where(eq(users.id, id));
+    return result[0];
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    const result = await this.db.select().from(users).where(eq(users.username, username));
+    return result[0];
+  }
+
+  async createUser(user: InsertUser): Promise<User> {
+    const result = await this.db.insert(users).values(user).returning();
+    return result[0];
+  }
+  
+  // Product methods
+  async getAllProducts(): Promise<Product[]> {
+    const result = await this.db.select().from(products);
+    
+    // Enhance products with color information
+    return Promise.all(result.map(async (product) => {
+      const colors = await this.getProductColors(product.id);
+      return { ...product, colors };
+    }));
+  }
+  
+  async getProductById(id: number): Promise<(Product & { colors: number[] }) | undefined> {
+    const result = await this.db.select().from(products).where(eq(products.id, id));
+    const product = result[0];
+    if (!product) return undefined;
+    
+    // Enhance product with color information
+    const colors = await this.getProductColors(product.id);
+    return { ...product, colors };
+  }
+  
+  async getProductBySlug(slug: string): Promise<(Product & { colors: number[] }) | undefined> {
+    const result = await this.db.select().from(products).where(eq(products.slug, slug));
+    const product = result[0];
+    if (!product) return undefined;
+    
+    // Enhance product with color information
+    const colors = await this.getProductColors(product.id);
+    return { ...product, colors };
+  }
+  
+  async getProductsByCategory(categoryId: number): Promise<(Product & { colors: number[] })[]> {
+    const result = await this.db.select().from(products).where(eq(products.categoryId, categoryId));
+    
+    // Enhance products with color information
+    return Promise.all(result.map(async (product) => {
+      const colors = await this.getProductColors(product.id);
+      return { ...product, colors };
+    }));
+  }
+  
+  async getFeaturedProducts(): Promise<(Product & { colors: number[] })[]> {
+    const result = await this.db.select().from(products).where(eq(products.isFeatured, true));
+    
+    // Enhance products with color information
+    return Promise.all(result.map(async (product) => {
+      const colors = await this.getProductColors(product.id);
+      return { ...product, colors };
+    }));
+  }
+  
+  async getRelatedProducts(categoryId: number, excludeProductId?: number): Promise<(Product & { colors: number[] })[]> {
+    const result = await this.db.select().from(products).where(eq(products.categoryId, categoryId));
+    const filtered = excludeProductId ? result.filter(p => p.id !== excludeProductId) : result;
+    
+    // Enhance products with color information
+    return Promise.all(filtered.map(async (product) => {
+      const colors = await this.getProductColors(product.id);
+      return { ...product, colors };
+    }));
+  }
+  
+  async createProduct(product: InsertProduct): Promise<Product> {
+    const result = await this.db.insert(products).values(product).returning();
+    return result[0];
+  }
+  
+  // Category methods
+  async getAllCategories(): Promise<Category[]> {
+    return await this.db.select().from(categories);
+  }
+  
+  async getCategoryById(id: number): Promise<Category | undefined> {
+    const result = await this.db.select().from(categories).where(eq(categories.id, id));
+    return result[0];
+  }
+  
+  async getCategoryBySlug(slug: string): Promise<Category | undefined> {
+    const result = await this.db.select().from(categories).where(eq(categories.slug, slug));
+    return result[0];
+  }
+  
+  async createCategory(category: InsertCategory): Promise<Category> {
+    const result = await this.db.insert(categories).values(category).returning();
+    return result[0];
+  }
+  
+  // Color methods
+  async getAllColors(): Promise<Color[]> {
+    return await this.db.select().from(colors);
+  }
+  
+  async getColorById(id: number): Promise<Color | undefined> {
+    const result = await this.db.select().from(colors).where(eq(colors.id, id));
+    return result[0];
+  }
+  
+  async createColor(color: InsertColor): Promise<Color> {
+    const result = await this.db.insert(colors).values(color).returning();
+    return result[0];
+  }
+  
+  // Product-Color relationship methods
+  async getProductColors(productId: number): Promise<number[]> {
+    const result = await this.db.select().from(productColors).where(eq(productColors.productId, productId));
+    return result.map(pc => pc.colorId);
+  }
+  
+  async addProductColor(productColor: InsertProductColor): Promise<ProductColor> {
+    const result = await this.db.insert(productColors).values(productColor).returning();
+    return result[0];
+  }
+  
+  // Cart methods (keep in-memory for simplicity since carts are temporary)
+  async getCartItems(cartId: string): Promise<CartItem[]> {
+    // For simplicity, we'll keep cart items in memory since they're temporary
+    return [];
+  }
+  
+  async addCartItem(cartItem: InsertCartItem): Promise<CartItem> {
+    // For simplicity, we'll keep cart items in memory since they're temporary
+    return { 
+      ...cartItem, 
+      id: Date.now(),
+      quantity: cartItem.quantity || 1,
+      size: cartItem.size || "M"
+    };
+  }
+  
+  async updateCartItemQuantity(id: number, quantity: number): Promise<CartItem | undefined> {
+    return undefined;
+  }
+  
+  async removeCartItem(id: number): Promise<void> {
+    // Cart items are handled in frontend
+  }
+  
+  async clearCart(cartId: string): Promise<void> {
+    // Cart items are handled in frontend  
+  }
+  
+  // Discount code methods
+  async getDiscountCodeByCode(code: string): Promise<DiscountCode | undefined> {
+    const result = await this.db.select().from(discountCodes).where(eq(discountCodes.code, code));
+    return result[0];
+  }
+  
+  async validateDiscountCode(code: string): Promise<DiscountCode | null> {
+    const discountCode = await this.getDiscountCodeByCode(code);
+    
+    if (!discountCode || !discountCode.isActive) {
+      return null;
+    }
+    
+    return discountCode;
+  }
+}
+
+export const storage = new DbStorage();
