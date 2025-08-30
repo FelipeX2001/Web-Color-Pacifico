@@ -40,11 +40,12 @@ export default function AudioPlayer() {
   const toggleMute = () => {
     if (audioRef.current) {
       if (isMuted) {
+        // Unmute: restaurar volumen y reproducir
         audioRef.current.volume = 0.3;
         audioRef.current.play().catch(err => console.log("Error al reproducir:", err));
       } else {
-        audioRef.current.volume = 0;
-        // No pausamos, solo silenciamos para mantener la sincronización
+        // Mute: pausar completamente el audio
+        audioRef.current.pause();
       }
       setIsMuted(!isMuted);
     }
