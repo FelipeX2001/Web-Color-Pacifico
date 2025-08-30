@@ -26,7 +26,7 @@ import { ChevronLeft, CreditCard } from "lucide-react";
 
 export default function Checkout() {
   const { toast } = useToast();
-  const { cart, clearCart } = useCart();
+  const { cart, discountCode, clearCart } = useCart();
   const [isSubmitting, setIsSubmitting] = useState(false);
   
   // Fetch product details for cart items
@@ -47,8 +47,11 @@ export default function Checkout() {
       }, 0)
     : 0;
     
-  const shipping = subtotal > 100 ? 0 : 10;
-  const total = subtotal + shipping;
+  // Apply discount if available
+  const discount = discountCode ? Number(discountCode.discountAmount) : 0;
+  const subtotalAfterDiscount = Math.max(0, subtotal - discount);
+  const shipping = subtotalAfterDiscount > 100000 ? 0 : 10000; // Free shipping over $100,000 COP
+  const total = subtotalAfterDiscount + shipping;
   
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -142,11 +145,39 @@ export default function Checkout() {
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="city">Ciudad</Label>
-                      <Input id="city" required />
+                      <Select>
+                        <SelectTrigger id="city">
+                          <SelectValue placeholder="Seleccionar ciudad" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="cali">Cali</SelectItem>
+                          <SelectItem value="buenaventura">Buenaventura</SelectItem>
+                          <SelectItem value="tumaco">Tumaco</SelectItem>
+                          <SelectItem value="quibdo">Quibdó</SelectItem>
+                          <SelectItem value="bogota">Bogotá</SelectItem>
+                          <SelectItem value="medellin">Medellín</SelectItem>
+                          <SelectItem value="barranquilla">Barranquilla</SelectItem>
+                          <SelectItem value="cartagena">Cartagena</SelectItem>
+                        </SelectContent>
+                      </Select>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="state">Departamento/Estado</Label>
-                      <Input id="state" required />
+                      <Label htmlFor="state">Departamento</Label>
+                      <Select>
+                        <SelectTrigger id="state">
+                          <SelectValue placeholder="Seleccionar departamento" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="valle-del-cauca">Valle del Cauca</SelectItem>
+                          <SelectItem value="choco">Chocó</SelectItem>
+                          <SelectItem value="narino">Nariño</SelectItem>
+                          <SelectItem value="cauca">Cauca</SelectItem>
+                          <SelectItem value="cundinamarca">Cundinamarca</SelectItem>
+                          <SelectItem value="antioquia">Antioquia</SelectItem>
+                          <SelectItem value="atlantico">Atlántico</SelectItem>
+                          <SelectItem value="bolivar">Bolívar</SelectItem>
+                        </SelectContent>
+                      </Select>
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="zip">Código Postal</Label>
@@ -249,13 +280,20 @@ export default function Checkout() {
                     
                     <div className="flex justify-between">
                       <p>Subtotal</p>
-                      <p className="font-medium">${subtotal.toFixed(2)}</p>
+                      <p className="font-medium">${subtotal.toLocaleString()}</p>
                     </div>
+                    
+                    {discountCode && (
+                      <div className="flex justify-between text-green-600">
+                        <p>Descuento ({discountCode.code})</p>
+                        <p>-${Number(discountCode.discountAmount).toLocaleString()}</p>
+                      </div>
+                    )}
                     
                     <div className="flex justify-between">
                       <p>Envío</p>
                       <p className="font-medium">
-                        {shipping === 0 ? 'Gratis' : `$${shipping.toFixed(2)}`}
+                        {shipping === 0 ? 'Gratis' : `$${shipping.toLocaleString()}`}
                       </p>
                     </div>
                     
@@ -263,7 +301,7 @@ export default function Checkout() {
                     
                     <div className="flex justify-between">
                       <p className="font-bold">Total</p>
-                      <p className="font-bold">${total.toFixed(2)}</p>
+                      <p className="font-bold">${total.toLocaleString()}</p>
                     </div>
                   </div>
                 )}
@@ -272,6 +310,11 @@ export default function Checkout() {
                 <p className="text-sm text-gray-500 w-full">
                   Envío gratis en pedidos superiores a $100.000
                 </p>
+                {discountCode && (
+                  <div className="p-2 bg-green-50 border border-green-200 rounded text-sm text-green-800 w-full">
+                    <strong>Código aplicado:</strong> {discountCode.code} - Descuento de ${Number(discountCode.discountAmount).toLocaleString()}
+                  </div>
+                )}
                 <p className="text-sm text-gray-500 w-full">
                   Política de devolución de 30 días
                 </p>
