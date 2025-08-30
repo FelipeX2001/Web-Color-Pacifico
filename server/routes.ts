@@ -300,6 +300,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Discount code endpoints
+  app.post("/api/discount/validate", async (req, res) => {
+    try {
+      const { code } = req.body;
+      
+      if (!code) {
+        return res.status(400).json({ message: "Código de descuento requerido" });
+      }
+      
+      const discountCode = await storage.validateDiscountCode(code);
+      
+      if (!discountCode) {
+        return res.status(404).json({ message: "Código de descuento inválido o expirado" });
+      }
+      
+      res.json(discountCode);
+    } catch (error) {
+      console.error("Error validating discount code:", error);
+      res.status(500).json({ message: "Failed to validate discount code" });
+    }
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;

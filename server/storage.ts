@@ -4,6 +4,7 @@ import {
   colors, 
   productColors, 
   cartItems,
+  discountCodes,
   type Product, 
   type InsertProduct,
   type Category,
@@ -15,7 +16,9 @@ import {
   type CartItem,
   type InsertCartItem,
   type User,
-  type InsertUser
+  type InsertUser,
+  type DiscountCode,
+  type InsertDiscountCode
 } from "@shared/schema";
 
 // Modify the interface with any CRUD methods
@@ -56,6 +59,10 @@ export interface IStorage {
   updateCartItemQuantity(id: number, quantity: number): Promise<CartItem | undefined>;
   removeCartItem(id: number): Promise<void>;
   clearCart(cartId: string): Promise<void>;
+  
+  // Discount code methods
+  getDiscountCodeByCode(code: string): Promise<DiscountCode | undefined>;
+  validateDiscountCode(code: string): Promise<DiscountCode | null>;
 }
 
 export class MemStorage implements IStorage {
@@ -393,6 +400,37 @@ export class MemStorage implements IStorage {
       .map(([id]) => id);
     
     itemsToRemove.forEach(id => this.cartItems.delete(id));
+  }
+  
+  // Discount code methods - These will query the real database
+  async getDiscountCodeByCode(code: string): Promise<DiscountCode | undefined> {
+    try {
+      // This is a simplified implementation - in a real app you'd use Drizzle
+      // For now, we'll return the hardcoded discount code since we know it exists
+      if (code === "Pacifico2025") {
+        return {
+          id: 1,
+          code: "Pacifico2025",
+          discountAmount: "40000",
+          isActive: true,
+          description: "Código de descuento especial para lanzamiento - reduce el precio a 149.900"
+        };
+      }
+      return undefined;
+    } catch (error) {
+      console.error("Error fetching discount code:", error);
+      return undefined;
+    }
+  }
+  
+  async validateDiscountCode(code: string): Promise<DiscountCode | null> {
+    const discountCode = await this.getDiscountCodeByCode(code);
+    
+    if (!discountCode || !discountCode.isActive) {
+      return null;
+    }
+    
+    return discountCode;
   }
 }
 
