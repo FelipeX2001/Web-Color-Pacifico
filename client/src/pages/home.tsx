@@ -143,6 +143,7 @@ export default function Home() {
                       colors={colors && Array.isArray(colors) ? colors.filter((color: any) => 
                         product.colors.includes(color.id)
                       ) : []} 
+                      useSecondImageFirst={true}
                     />
                   ))}
                 </div>

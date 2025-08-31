@@ -3,6 +3,7 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import CartDrawer from "./CartDrawer";
 import AudioPlayer from "./AudioPlayer";
+import WhatsAppWidget from "./WhatsAppWidget";
 import { useCart } from "@/hooks/useCart";
 
 interface LayoutProps {
@@ -53,6 +54,8 @@ export default function Layout({ children }: LayoutProps) {
       />
       {/* Audio Player */}
       <AudioPlayer />
+      {/* WhatsApp Widget */}
+      <WhatsAppWidget />
       {/* Overlay for when cart is open */}
       {isCartOpen && (
         <div 

@@ -39,10 +39,12 @@ Preferred communication style: Simple, everyday language.
 - **Cart Management**: Anonymous cart functionality with localStorage persistence
 
 ### External Service Integrations
+- **Payment Gateway**: ePayco integration for Colombian payment methods (credit cards, PSE, cash payments)
 - **Database Hosting**: Neon Database for PostgreSQL hosting
 - **Font Services**: Google Fonts (Montserrat, Patrick Hand) and CDN Fonts (Futura PT)
 - **Icon Library**: Lucide React for consistent iconography
 - **Audio Integration**: HTML5 Audio API for background music functionality
+- **WhatsApp Integration**: Direct messaging widget for customer support
 
 ### Key Architectural Decisions
 

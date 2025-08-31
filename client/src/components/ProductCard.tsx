@@ -10,9 +10,10 @@ import { useToast } from "@/hooks/use-toast";
 interface ProductCardProps {
   product: Omit<Product, 'imageUrls'> & { imageUrls?: string[] };
   colors: Color[];
+  useSecondImageFirst?: boolean;
 }
 
-export default function ProductCard({ product, colors }: ProductCardProps) {
+export default function ProductCard({ product, colors, useSecondImageFirst = false }: ProductCardProps) {
   const { addToCart } = useCart();
   const { toast } = useToast();
   const [selectedColorId, setSelectedColorId] = useState<number>(
@@ -44,14 +45,17 @@ export default function ProductCard({ product, colors }: ProductCardProps) {
   // Inicializar la imagen cuando cambia el producto
   useEffect(() => {
     if (product.imageUrls && product.imageUrls.length > 0) {
-      setCurrentImageUrl(product.imageUrls[0]);
+      // Si useSecondImageFirst es true y hay al menos 2 imágenes, usar la segunda
+      const initialIndex = (useSecondImageFirst && product.imageUrls.length > 1) ? 1 : 0;
+      setCurrentImageUrl(product.imageUrls[initialIndex]);
+      setCurrentImageIndex(initialIndex);
     } else if (product.imageUrl) {
       setCurrentImageUrl(product.imageUrl);
     } else {
       // Si no hay imágenes, podemos establecer una imagen por defecto
       console.warn('Producto sin imágenes:', product.name);
     }
-  }, [product]);
+  }, [product, useSecondImageFirst]);
   
   const handleAddToCart = () => {
     if (selectedColorId === 0) {
