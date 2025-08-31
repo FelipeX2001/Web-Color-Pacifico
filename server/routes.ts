@@ -1,6 +1,15 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import epaycoSdk from 'epayco-sdk-node';
+import crypto from 'crypto';
+
+const epayco = epaycoSdk({
+  apiKey: process.env.EPAYCO_PUBLIC_KEY,
+  privateKey: process.env.EPAYCO_PRIVATE_KEY,
+  lang: 'ES',
+  test: true // Set to false for production
+});
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Categories endpoints
@@ -300,6 +309,126 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // ePayco payment endpoints
+  app.post("/api/epayco/create-token", async (req, res) => {
+    try {
+      const credit_info = {
+        "card[number]": req.body.cardNumber,
+        "card[exp_year]": req.body.expYear,
+        "card[exp_month]": req.body.expMonth,
+        "card[cvc]": req.body.cvc,
+        "hasCvv": true
+      };
+      
+      const token = await epayco.token.create(credit_info);
+      res.json(token);
+    } catch (error: any) {
+      console.error("Error creating token:", error);
+      res.status(500).json({ message: "Error creating payment token", error: error.message });
+    }
+  });
+  
+  app.post("/api/epayco/process-payment", async (req, res) => {
+    try {
+      const {
+        tokenCard,
+        docType,
+        docNumber,
+        name,
+        lastName,
+        email,
+        phone,
+        cellPhone,
+        address,
+        city,
+        department,
+        country,
+        postalCode,
+        amount,
+        tax,
+        taxBase,
+        description,
+        invoice,
+        discountAmount
+      } = req.body;
+      
+      // Apply discount if available
+      const finalAmount = discountAmount ? amount - discountAmount : amount;
+      
+      const payment_info = {
+        token_card: tokenCard,
+        doc_type: docType || "CC",
+        doc_number: docNumber,
+        name: name,
+        last_name: lastName,
+        email: email,
+        bill: invoice || `ORDER-${Date.now()}`,
+        description: description || "Compra en Color Pacífico",
+        value: finalAmount.toString(),
+        tax: tax || "0",
+        tax_base: taxBase || finalAmount.toString(),
+        currency: "COP",
+        dues: "1",
+        address: address,
+        city: city,
+        departamento: department,
+        country: country || "CO",
+        phone: phone,
+        cell_phone: cellPhone,
+        postal_code: postalCode,
+        ip: req.ip || "190.000.000.000",
+        url_response: `${req.protocol}://${req.get('host')}/payment-response`,
+        url_confirmation: `${req.protocol}://${req.get('host')}/api/epayco/confirmation`,
+        method_confirmation: "POST",
+        extra1: discountAmount ? `Descuento aplicado: ${discountAmount}` : "",
+        test: true // Set to false for production
+      };
+      
+      const charge = await epayco.charge.create(payment_info);
+      res.json(charge);
+    } catch (error: any) {
+      console.error("Error processing payment:", error);
+      res.status(500).json({ message: "Error processing payment", error: error.message });
+    }
+  });
+  
+  app.post("/api/epayco/confirmation", async (req, res) => {
+    try {
+      const { x_ref_payco, x_transaction_id, x_amount, x_currency_code, x_signature } = req.body;
+      
+      // Validate signature
+      const p_cust_id_cliente = process.env.EPAYCO_P_CUST_ID;
+      const p_key = process.env.EPAYCO_P_KEY;
+      
+      const signature = crypto
+        .createHash('sha256')
+        .update(`${p_cust_id_cliente}^${p_key}^${x_ref_payco}^${x_transaction_id}^${x_amount}^${x_currency_code}`)
+        .digest('hex');
+      
+      if (x_signature === signature) {
+        // Process confirmed payment
+        console.log('Payment confirmed:', req.body);
+        res.json({ success: true });
+      } else {
+        res.status(400).json({ success: false, message: 'Invalid signature' });
+      }
+    } catch (error: any) {
+      console.error("Error in payment confirmation:", error);
+      res.status(500).json({ message: "Error in payment confirmation", error: error.message });
+    }
+  });
+  
+  app.get("/api/epayco/transaction/:ref", async (req, res) => {
+    try {
+      const reference = req.params.ref;
+      const transaction = await epayco.charge.get(reference);
+      res.json(transaction);
+    } catch (error: any) {
+      console.error("Error fetching transaction:", error);
+      res.status(500).json({ message: "Error fetching transaction", error: error.message });
+    }
+  });
+  
   // Discount code endpoints
   app.post("/api/discount/validate", async (req, res) => {
     try {

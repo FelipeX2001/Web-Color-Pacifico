@@ -286,7 +286,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                   </div>
                 </div>
                 
-                <Link href="/checkout">
+                <Link href="/epayco-checkout">
                   <Button 
                     className="btn w-full py-3 bg-black text-white uppercase mb-3 hover:bg-gold transition-colors duration-300"
                     onClick={handleCheckout}
