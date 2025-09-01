@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { CartProvider } from "@/hooks/useCart";
 import { CountdownProvider } from "@/contexts/CountdownContext";
 import { ScrollProvider } from "@/contexts/ScrollContext";
+import { LanguageProvider } from "@/contexts/LanguageContext";
 import NotFound from "@/pages/not-found";
 import Layout from "@/components/Layout";
 import Home from "@/pages/home";
@@ -35,16 +36,18 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <CountdownProvider>
-        <ScrollProvider>
-          <CartProvider>
-            <TooltipProvider>
-              <Toaster />
-              <Router />
-            </TooltipProvider>
-          </CartProvider>
-        </ScrollProvider>
-      </CountdownProvider>
+      <LanguageProvider>
+        <CountdownProvider>
+          <ScrollProvider>
+            <CartProvider>
+              <TooltipProvider>
+                <Toaster />
+                <Router />
+              </TooltipProvider>
+            </CartProvider>
+          </ScrollProvider>
+        </CountdownProvider>
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }

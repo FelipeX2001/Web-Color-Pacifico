@@ -3,6 +3,8 @@ import { Link, useLocation } from "wouter";
 import { Menu, Search, User, ShoppingBag, X } from "lucide-react";
 import { useCountdown } from "@/contexts/CountdownContext";
 import { useScroll } from "@/contexts/ScrollContext";
+import { useLanguage } from "@/contexts/LanguageContext";
+import LanguageSelector from "./LanguageSelector";
 
 interface NavbarProps {
   toggleCart: () => void;
@@ -15,6 +17,7 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
   const [location] = useLocation();
   const { isLaunched } = useCountdown();
   const { isHeroVisible } = useScroll();
+  const { t } = useLanguage();
   
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -61,7 +64,7 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
                 }
               }}
             >
-              Inicio
+              {t('nav.home')}
             </Link>
             <Link 
               href="/shop" 
@@ -72,7 +75,7 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
                 }
               }}
             >
-              Tienda
+              {t('nav.shop')}
             </Link>
             <Link 
               href="/about" 
@@ -83,7 +86,7 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
                 }
               }}
             >
-              Nosotros
+              {t('nav.about')}
             </Link>
             <Link 
               href="/contact" 
@@ -99,7 +102,8 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
           </nav>
           
           {/* Right side icons */}
-          <div className="flex items-center">
+          <div className="flex items-center space-x-4">
+            <LanguageSelector />
             <button 
               className="relative p-1" 
               aria-label="Carrito" 
@@ -131,7 +135,7 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
               }
             }}
           >
-            Inicio
+            {t('nav.home')}
           </Link>
           <Link 
             href="/shop" 
@@ -143,7 +147,7 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
               }
             }}
           >
-            Tienda
+            {t('nav.shop')}
           </Link>
           <Link 
             href="/about" 
@@ -155,7 +159,7 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
               }
             }}
           >
-            Nosotros
+            {t('nav.about')}
           </Link>
           <Link 
             href="/contact" 

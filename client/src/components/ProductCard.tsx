@@ -6,6 +6,7 @@ import ColorSelector from "./ColorSelector";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/hooks/useCart";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface ProductCardProps {
   product: Omit<Product, 'imageUrls'> & { imageUrls?: string[] };
@@ -16,6 +17,7 @@ interface ProductCardProps {
 export default function ProductCard({ product, colors, useSecondImageFirst = false }: ProductCardProps) {
   const { addToCart } = useCart();
   const { toast } = useToast();
+  const { t } = useLanguage();
   const [selectedColorId, setSelectedColorId] = useState<number>(
     colors.length > 0 ? colors[0].id : 0
   );
@@ -60,7 +62,7 @@ export default function ProductCard({ product, colors, useSecondImageFirst = fal
   const handleAddToCart = () => {
     if (selectedColorId === 0) {
       toast({
-        title: "Por favor selecciona una talla",
+        title: t('products.select.size'),
         variant: "destructive"
       });
       return;
@@ -74,7 +76,7 @@ export default function ProductCard({ product, colors, useSecondImageFirst = fal
     });
     
     toast({
-      title: "Añadido al carrito",
+      title: t('products.added.cart'),
       description: `${product.name} ha sido añadido a tu carrito.`,
     });
   };
@@ -90,7 +92,7 @@ export default function ProductCard({ product, colors, useSecondImageFirst = fal
           />
           {product.isNew && (
             <div className="absolute top-2 right-2 bg-gold text-white text-sm font-bold px-2 py-1">
-              NUEVO
+              {t('products.new')}
             </div>
           )}
         </Link>
@@ -112,7 +114,7 @@ export default function ProductCard({ product, colors, useSecondImageFirst = fal
         className="btn w-full py-3 bg-black text-white uppercase hover:bg-opacity-90 transition-all duration-300 font-medium tracking-wider"
         onClick={handleAddToCart}
       >
-        AÑADIR AL CARRITO
+        {t('products.add.cart')}
       </Button>
     </div>
   );

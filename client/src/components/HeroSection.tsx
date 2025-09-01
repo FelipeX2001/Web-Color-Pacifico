@@ -3,10 +3,12 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useCountdown } from "@/contexts/CountdownContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function HeroSection() {
   const isMobile = useIsMobile();
   const { isLaunched, timeRemaining } = useCountdown();
+  const { t } = useLanguage();
   
   return (
     <section className="pt-14 md:pt-16">
@@ -46,7 +48,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            Prepárate para el gran lanzamiento de nuestra colección verano
+            {t('hero.title')}
           </motion.h2>
           <motion.p 
             className="subheading text-lg md:text-xl mb-8 text-center max-w-2xl"
@@ -54,7 +56,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            Una colección que te conecta con lo natural, lo libre y lo nuestro, disponible a partir del 30 de agosto del 2025
+            {t('hero.subtitle')}
           </motion.p>
           
           {!isLaunched ? (
@@ -67,25 +69,25 @@ export default function HeroSection() {
               <div className="text-center">
                 <div className="bg-black bg-opacity-50 backdrop-blur-sm px-4 py-3 rounded-lg">
                   <div className="text-3xl md:text-5xl font-bold">{String(timeRemaining.days).padStart(2, '0')}</div>
-                  <div className="text-sm md:text-base uppercase tracking-wider mt-1">Días</div>
+                  <div className="text-sm md:text-base uppercase tracking-wider mt-1">{t('hero.countdown.days')}</div>
                 </div>
               </div>
               <div className="text-center">
                 <div className="bg-black bg-opacity-50 backdrop-blur-sm px-4 py-3 rounded-lg">
                   <div className="text-3xl md:text-5xl font-bold">{String(timeRemaining.hours).padStart(2, '0')}</div>
-                  <div className="text-sm md:text-base uppercase tracking-wider mt-1">Horas</div>
+                  <div className="text-sm md:text-base uppercase tracking-wider mt-1">{t('hero.countdown.hours')}</div>
                 </div>
               </div>
               <div className="text-center">
                 <div className="bg-black bg-opacity-50 backdrop-blur-sm px-4 py-3 rounded-lg">
                   <div className="text-3xl md:text-5xl font-bold">{String(timeRemaining.minutes).padStart(2, '0')}</div>
-                  <div className="text-sm md:text-base uppercase tracking-wider mt-1">Minutos</div>
+                  <div className="text-sm md:text-base uppercase tracking-wider mt-1">{t('hero.countdown.minutes')}</div>
                 </div>
               </div>
               <div className="text-center">
                 <div className="bg-black bg-opacity-50 backdrop-blur-sm px-4 py-3 rounded-lg">
                   <div className="text-3xl md:text-5xl font-bold">{String(timeRemaining.seconds).padStart(2, '0')}</div>
-                  <div className="text-sm md:text-base uppercase tracking-wider mt-1">Segundos</div>
+                  <div className="text-sm md:text-base uppercase tracking-wider mt-1">{t('hero.countdown.seconds')}</div>
                 </div>
               </div>
             </motion.div>
@@ -97,7 +99,7 @@ export default function HeroSection() {
             >
               <Link href="/shop">
                 <Button className="btn bg-gold text-white px-8 py-3 text-lg uppercase tracking-wider hover:bg-opacity-90 transition-colors duration-300">
-                  Explorar colección
+                  {t('hero.cta')}
                 </Button>
               </Link>
             </motion.div>

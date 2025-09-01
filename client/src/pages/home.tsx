@@ -4,14 +4,17 @@ import { Link } from "wouter";
 import { ArrowRight, MapPin, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import HeroSection from "@/components/HeroSection";
+import DiscountBanner from "@/components/DiscountBanner";
 import CategoryCard from "@/components/CategoryCard";
 import ProductCard from "@/components/ProductCard";
 import InstagramSection from "@/components/InstagramSection";
 import NewsletterSection from "@/components/NewsletterSection";
 import { useCountdown } from "@/contexts/CountdownContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Home() {
   const { isLaunched } = useCountdown();
+  const { t } = useLanguage();
   
   // Fetch categories
   const { data: categories, isLoading: categoriesLoading } = useQuery({
@@ -38,8 +41,7 @@ export default function Home() {
   return (
     <>
       <HeroSection />
-      
-
+      <DiscountBanner />
       
       {/* Featured Products / Event Section */}
       <section className="py-16 bg-gray-50">
@@ -47,8 +49,8 @@ export default function Home() {
           {!isLaunched ? (
             // Event Information
             <>
-              <h2 className="text-3xl md:text-4xl mb-2 text-center">EVENTO DE LANZAMIENTO</h2>
-              <p className="subheading text-center text-gray-600 mb-10">Únete a nosotros para el gran lanzamiento</p>
+              <h2 className="text-3xl md:text-4xl mb-2 text-center">{t('event.title')}</h2>
+              <p className="subheading text-center text-gray-600 mb-10">{t('event.subtitle')}</p>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center max-w-6xl mx-auto">
                 {/* Event Image */}
@@ -63,13 +65,13 @@ export default function Home() {
                 {/* Event Details */}
                 <div className="order-1 md:order-2 space-y-6">
                   <div>
-                    <h3 className="text-2xl font-bold mb-2">Sábado 30 | Hora: 8:00 PM</h3>
+                    <h3 className="text-2xl font-bold mb-2">{t('event.date')}</h3>
                   </div>
                   
                   <div>
                     <h4 className="text-xl font-semibold mb-3 flex items-center">
                       <MapPin className="mr-2 h-5 w-5 text-gold" />
-                      Ubicación
+                      {t('event.location')}
                     </h4>
                     <p className="text-gray-700 mb-2">
                       <strong>La Azotea Gastrobar</strong>
@@ -121,8 +123,8 @@ export default function Home() {
           ) : (
             // Regular Featured Products
             <>
-              <h2 className="text-3xl md:text-4xl mb-2 text-center">PRODUCTOS DESTACADOS</h2>
-              <p className="subheading text-center text-gray-600 mb-10">Nuestros artículos más populares esta temporada</p>
+              <h2 className="text-3xl md:text-4xl mb-2 text-center">{t('products.featured.title')}</h2>
+              <p className="subheading text-center text-gray-600 mb-10">{t('products.featured.subtitle')}</p>
               
               {isLoading ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -152,7 +154,7 @@ export default function Home() {
               <div className="text-center mt-12">
                 <Link href="/shop">
                   <Button variant="outline" className="btn inline-block px-8 py-3 border-2 border-black text-black uppercase hover:bg-black hover:text-white transition-colors duration-300 text-lg tracking-wider">
-                    Ver Todos los Productos
+                    {t('products.view.all')}
                   </Button>
                 </Link>
               </div>
@@ -173,26 +175,26 @@ export default function Home() {
               />
             </div>
             <div className="md:w-1/2">
-              <h2 className="text-3xl md:text-4xl mb-6">NUESTRA HISTORIA</h2>
+              <h2 className="text-3xl md:text-4xl mb-6">{t('story.title')}</h2>
               <div className="h-1 w-16 bg-gold mb-6"></div>
               <p className="text-gray-700 mb-4">
-                Color Pacífico nace desde la espuma del mar, el canto de una ballena y la fuerza de la costa.
+                {t('story.text1')}
               </p>
               <p className="text-gray-700 mb-4">
-                No venimos de una gran historia, aún. Pero estamos aquí para contar una nueva.
+                {t('story.text2')}
               </p>
               <p className="text-gray-700 mb-4">
-                Somos una marca de ropa inspirada en el Pacífico Colombiano —en su gente, su ritmo, su arte, y sobre todo, en su energía. Aunque nuestros colores sean blanco y negro, no lo confundas: no somos neutros. Somos contraste, fuerza, identidad.
+                {t('story.text3')}
               </p>
               <p className="text-gray-700 mb-4">
-                Nuestros íconos y estampados hablan de ballenas que cruzan océanos, de olas que no se detienen, de cultura viva que merece ser vista. No nos disfrazamos de moda: usamos la moda para contar una historia que apenas empieza. La del orgullo de una región que inspira desde el primer tambor hasta el último atardecer.
+                {t('story.text4')}
               </p>
               <p className="text-gray-700 mb-6">
-                Aquí no vendemos solo ropa. Vendemos un grito, una ola, una causa. Una forma de decir: el Pacífico está presente, y se viste de historia.
+                {t('story.text5')}
               </p>
               <Link href="/about">
                 <Button className="btn inline-block px-6 py-2 bg-gold text-white uppercase hover:bg-opacity-90 transition-colors duration-300">
-                  Saber Más
+                  {t('story.cta')}
                 </Button>
               </Link>
             </div>
