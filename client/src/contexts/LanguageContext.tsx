@@ -177,9 +177,19 @@ const translations = {
     
     // Newsletter
     'newsletter.title': 'SUSCRÍBETE AL NEWSLETTER',
+    'newsletter.collection.title': 'Incríbete para recibir la preventa de nuestras colecciones',
     'newsletter.subtitle': 'Recibe las últimas noticias y ofertas exclusivas',
+    'newsletter.collection.subtitle': 'Suscríbete para recibir actualizaciones, acceso a ofertas exclusivas y más.',
     'newsletter.email.placeholder': 'Tu email',
+    'newsletter.email.placeholder.full': 'Tu dirección de email',
     'newsletter.subscribe': 'Suscribirse',
+    'newsletter.subscribing': 'Suscribiendo...',
+    
+    // Instagram
+    'instagram.title': '#COLORPACIFICO',
+    'instagram.subtitle': 'Síguenos en Instagram para más inspiración',
+    'instagram.view.more': 'Ver Más en Instagram',
+    'instagram.coming.soon': 'Próximamente - Color Pacifico Instagram',
     
     // General
     'loading': 'Cargando...',
@@ -360,9 +370,19 @@ const translations = {
     
     // Newsletter
     'newsletter.title': 'SUBSCRIBE TO NEWSLETTER',
+    'newsletter.collection.title': 'Sign up to receive the presale of our collections',
     'newsletter.subtitle': 'Get the latest news and exclusive offers',
+    'newsletter.collection.subtitle': 'Subscribe to receive updates, access to exclusive offers and more.',
     'newsletter.email.placeholder': 'Your email',
+    'newsletter.email.placeholder.full': 'Your email address',
     'newsletter.subscribe': 'Subscribe',
+    'newsletter.subscribing': 'Subscribing...',
+    
+    // Instagram
+    'instagram.title': '#COLORPACIFICO',
+    'instagram.subtitle': 'Follow us on Instagram for more inspiration',
+    'instagram.view.more': 'View More on Instagram',
+    'instagram.coming.soon': 'Coming Soon - Color Pacifico Instagram',
     
     // General
     'loading': 'Loading...',

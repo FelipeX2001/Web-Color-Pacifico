@@ -1,5 +1,6 @@
 import { Instagram } from "lucide-react";
 import comingSoonImage from "@assets/generated_images/Vertical_coming_soon_preview_6d0a1a6d.png";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const instagramPosts = [
   {
@@ -25,18 +26,19 @@ const instagramPosts = [
 ];
 
 export default function InstagramSection() {
+  const { t } = useLanguage();
   return (
     <section className="py-16 bg-gray-50">
       <div className="container mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl mb-2 text-center">#COLORPACIFICO</h2>
-        <p className="subheading text-center text-gray-600 mb-10">Síguenos en Instagram para más inspiración</p>
+        <h2 className="text-3xl md:text-4xl mb-2 text-center">{t('instagram.title')}</h2>
+        <p className="subheading text-center text-gray-600 mb-10">{t('instagram.subtitle')}</p>
         
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {instagramPosts.map((post) => (
             <div key={post.id} className="overflow-hidden group relative">
               <img 
                 src={post.imageUrl} 
-                alt={post.altText} 
+                alt={t('instagram.coming.soon')} 
                 className="w-full h-72 object-cover transform group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 flex items-center justify-center transition-all duration-300">
@@ -53,7 +55,7 @@ export default function InstagramSection() {
             rel="noopener noreferrer" 
             className="text-black hover:text-gold transition-colors duration-300 flex items-center justify-center"
           >
-            <span className="mr-2">Ver Más en Instagram</span>
+            <span className="mr-2">{t('instagram.view.more')}</span>
             <svg 
               xmlns="http://www.w3.org/2000/svg" 
               width="16" 
