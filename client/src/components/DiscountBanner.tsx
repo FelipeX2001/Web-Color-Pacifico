@@ -4,7 +4,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 export default function DiscountBanner() {
   const { t } = useLanguage();
   return (
-    <section className="bg-gradient-to-r from-gold to-yellow-600 py-4">
+    <section className="bg-black py-4">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

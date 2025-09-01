@@ -6,6 +6,7 @@ import NewsletterSection from "@/components/NewsletterSection";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { useCountdown } from "@/contexts/CountdownContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { 
   Select, 
   SelectContent, 
@@ -15,6 +16,7 @@ import {
 } from "@/components/ui/select";
 
 export default function Shop() {
+  const { t } = useLanguage();
   const [, params] = useRoute('/shop/:category');
   const categorySlug = params?.category;
   const { isLaunched } = useCountdown();
@@ -47,9 +49,9 @@ export default function Shop() {
   const getCategoryTitle = () => {
     if (categorySlug && categories) {
       const category = categories.find((cat: any) => cat.slug === categorySlug);
-      return category ? category.name : 'Todos los Productos';
+      return category ? category.name : t('shop.title');
     }
-    return 'Todos los Productos';
+    return t('shop.title');
   };
   
   const getSortedProducts = () => {
@@ -93,10 +95,10 @@ export default function Shop() {
               }}
             >
               <SelectTrigger className="w-full md:w-[200px]">
-                <SelectValue placeholder="Filtrar por Categoría" />
+                <SelectValue placeholder={t('shop.filter.category')} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">Todos los Productos</SelectItem>
+                <SelectItem value="all">{t('shop.title')}</SelectItem>
                 {categories && categories.map((category: any) => (
                   <SelectItem key={category.id} value={category.slug}>
                     {category.name}
@@ -113,14 +115,14 @@ export default function Shop() {
               onValueChange={setSortOption}
             >
               <SelectTrigger className="w-full md:w-[200px]">
-                <SelectValue placeholder="Ordenar por" />
+                <SelectValue placeholder={t('shop.sort.by')} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="newest">Más recientes</SelectItem>
-                <SelectItem value="price-low-high">Precio: Menor a Mayor</SelectItem>
-                <SelectItem value="price-high-low">Precio: Mayor a Menor</SelectItem>
-                <SelectItem value="name-a-z">Nombre: A a Z</SelectItem>
-                <SelectItem value="name-z-a">Nombre: Z a A</SelectItem>
+                <SelectItem value="newest">{t('shop.sort.newest')}</SelectItem>
+                <SelectItem value="price-low-high">{t('shop.sort.price.low.high')}</SelectItem>
+                <SelectItem value="price-high-low">{t('shop.sort.price.high.low')}</SelectItem>
+                <SelectItem value="name-a-z">{t('shop.sort.name.az')}</SelectItem>
+                <SelectItem value="name-z-a">{t('shop.sort.name.za')}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -151,9 +153,9 @@ export default function Shop() {
           </div>
         ) : (
           <div className="text-center py-16">
-            <h3 className="text-2xl mb-4">No se encontraron productos</h3>
+            <h3 className="text-2xl mb-4">{t('shop.no.products')}</h3>
             <p className="text-gray-600">
-              Intenta con otra categoría o vuelve más tarde para ver nuevas llegadas.
+              {t('shop.no.products.description')}
             </p>
           </div>
         )}

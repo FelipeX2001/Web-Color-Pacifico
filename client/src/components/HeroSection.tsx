@@ -13,33 +13,17 @@ export default function HeroSection() {
   return (
     <section className="pt-14 md:pt-16">
       <div className="relative h-[70vh] md:h-[80vh] overflow-hidden">
-        {/* Video para móvil */}
-        {isMobile && (
-          <video 
-            autoPlay 
-            muted 
-            loop 
-            playsInline
-            className="w-full h-full object-cover"
-          >
-            <source src="/videos/video_banner_mobile.mp4" type="video/mp4" />
-            Tu navegador no soporta videos HTML5.
-          </video>
-        )}
-        
-        {/* Video para escritorio */}
-        {!isMobile && (
-          <video 
-            autoPlay 
-            muted 
-            loop 
-            playsInline
-            className="w-full h-full object-cover"
-          >
-            <source src="/videos/video_banner_pc.mp4" type="video/mp4" />
-            Tu navegador no soporta videos HTML5.
-          </video>
-        )}
+        {/* Video único para todas las plataformas */}
+        <video 
+          autoPlay 
+          muted 
+          loop 
+          playsInline
+          className="w-full h-full object-cover"
+        >
+          <source src="/videos/ColorPacifico-Reel Compreso.mp4" type="video/mp4" />
+          Tu navegador no soporta videos HTML5.
+        </video>
         
         <div className="absolute inset-0 bg-black bg-opacity-60 flex flex-col items-center justify-center text-white px-4">
           <motion.h2 

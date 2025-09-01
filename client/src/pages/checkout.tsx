@@ -23,8 +23,10 @@ import {
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { ChevronLeft, CreditCard } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Checkout() {
+  const { t } = useLanguage();
   const { toast } = useToast();
   const { cart, discountCode, clearCart } = useCart();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -58,8 +60,8 @@ export default function Checkout() {
     
     if (cart.items.length === 0) {
       toast({
-        title: "Your cart is empty",
-        description: "Add some products to your cart before checking out.",
+        title: t('checkout.empty.cart'),
+        description: t('cart.empty.message'),
         variant: "destructive"
       });
       return;
@@ -102,10 +104,10 @@ export default function Checkout() {
       <div className="container mx-auto px-4 py-8">
         <Link href="/shop" className="inline-flex items-center text-sm mb-6 hover:text-gold">
           <ChevronLeft className="h-4 w-4 mr-1" />
-          Continuar Comprando
+          {t('checkout.continue.shopping')}
         </Link>
         
-        <h1 className="text-3xl font-bold mb-8">Finalizar Compra</h1>
+        <h1 className="text-3xl font-bold mb-8">{t('checkout.title')}</h1>
         
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Checkout Form */}
@@ -113,41 +115,41 @@ export default function Checkout() {
             <form onSubmit={handleSubmit}>
               <Card className="mb-6">
                 <CardHeader>
-                  <CardTitle>Información de Envío</CardTitle>
+                  <CardTitle>{t('checkout.shipping')}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label htmlFor="firstName">Nombre</Label>
+                      <Label htmlFor="firstName">{t('checkout.first.name')}</Label>
                       <Input id="firstName" required />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="lastName">Apellido</Label>
+                      <Label htmlFor="lastName">{t('checkout.last.name')}</Label>
                       <Input id="lastName" required />
                     </div>
                   </div>
                   
                   <div className="space-y-2">
-                    <Label htmlFor="email">Correo Electrónico</Label>
+                    <Label htmlFor="email">{t('checkout.email')}</Label>
                     <Input id="email" type="email" required />
                   </div>
                   
                   <div className="space-y-2">
-                    <Label htmlFor="phone">Teléfono</Label>
+                    <Label htmlFor="phone">{t('checkout.phone')}</Label>
                     <Input id="phone" type="tel" required />
                   </div>
                   
                   <div className="space-y-2">
-                    <Label htmlFor="address">Dirección</Label>
+                    <Label htmlFor="address">{t('checkout.address')}</Label>
                     <Input id="address" required />
                   </div>
                   
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="space-y-2">
-                      <Label htmlFor="city">Ciudad</Label>
+                      <Label htmlFor="city">{t('checkout.city')}</Label>
                       <Select>
                         <SelectTrigger id="city">
-                          <SelectValue placeholder="Seleccionar ciudad" />
+                          <SelectValue placeholder={t('checkout.select.city')} />
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="cali">Cali</SelectItem>
@@ -162,10 +164,10 @@ export default function Checkout() {
                       </Select>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="state">Departamento</Label>
+                      <Label htmlFor="state">{t('checkout.department')}</Label>
                       <Select>
                         <SelectTrigger id="state">
-                          <SelectValue placeholder="Seleccionar departamento" />
+                          <SelectValue placeholder={t('checkout.select.department')} />
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="valle-del-cauca">Valle del Cauca</SelectItem>
@@ -180,16 +182,16 @@ export default function Checkout() {
                       </Select>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="zip">Código Postal</Label>
+                      <Label htmlFor="zip">{t('checkout.postal.code')}</Label>
                       <Input id="zip" required />
                     </div>
                   </div>
                   
                   <div className="space-y-2">
-                    <Label htmlFor="country">País</Label>
+                    <Label htmlFor="country">{t('checkout.country')}</Label>
                     <Select defaultValue="CO">
                       <SelectTrigger id="country">
-                        <SelectValue placeholder="Seleccionar país" />
+                        <SelectValue placeholder={t('checkout.select.country')} />
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="CO">Colombia</SelectItem>
@@ -204,11 +206,11 @@ export default function Checkout() {
               
               <Card className="mb-6">
                 <CardHeader>
-                  <CardTitle>Método de Pago</CardTitle>
+                  <CardTitle>{t('checkout.payment')}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="cardNumber">Número de Tarjeta</Label>
+                    <Label htmlFor="cardNumber">{t('checkout.card.number')}</Label>
                     <div className="flex">
                       <Input id="cardNumber" placeholder="1234 5678 9012 3456" required />
                       <CreditCard className="ml-2 h-5 w-5 self-center text-gray-400" />
@@ -217,17 +219,17 @@ export default function Checkout() {
                   
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label htmlFor="expiry">Fecha de Vencimiento</Label>
+                      <Label htmlFor="expiry">{t('checkout.expiry.date')}</Label>
                       <Input id="expiry" placeholder="MM/AA" required />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="cvc">CVC</Label>
+                      <Label htmlFor="cvc">{t('checkout.cvc')}</Label>
                       <Input id="cvc" placeholder="123" required />
                     </div>
                   </div>
                   
                   <div className="space-y-2">
-                    <Label htmlFor="nameOnCard">Nombre en la Tarjeta</Label>
+                    <Label htmlFor="nameOnCard">{t('checkout.name.on.card')}</Label>
                     <Input id="nameOnCard" required />
                   </div>
                 </CardContent>
@@ -238,7 +240,7 @@ export default function Checkout() {
                 className="btn w-full py-3 bg-black text-white uppercase hover:bg-gold transition-colors duration-300"
                 disabled={isSubmitting || cart.items.length === 0}
               >
-                {isSubmitting ? "Procesando Pedido..." : "Completar Pedido"}
+                {isSubmitting ? t('checkout.processing') : t('checkout.place.order')}
               </Button>
             </form>
           </div>
@@ -247,17 +249,17 @@ export default function Checkout() {
           <div className="lg:w-1/3">
             <Card>
               <CardHeader>
-                <CardTitle>Resumen del Pedido</CardTitle>
+                <CardTitle>{t('checkout.summary')}</CardTitle>
                 <CardDescription>
-                  {cart.items.length} {cart.items.length === 1 ? 'artículo' : 'artículos'} en tu carrito
+                  {cart.items.length} {cart.items.length === 1 ? t('checkout.item') : t('checkout.items')} {t('checkout.in.cart')}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 {cart.items.length === 0 ? (
                   <div className="text-center py-6">
-                    <p className="text-gray-500 mb-4">Tu carrito está vacío</p>
+                    <p className="text-gray-500 mb-4">{t('checkout.empty.cart')}</p>
                     <Link href="/shop">
-                      <Button variant="outline">Continuar Comprando</Button>
+                      <Button variant="outline">{t('checkout.continue.shopping')}</Button>
                     </Link>
                   </div>
                 ) : (
@@ -279,28 +281,28 @@ export default function Checkout() {
                     <Separator />
                     
                     <div className="flex justify-between">
-                      <p>Subtotal</p>
+                      <p>{t('cart.subtotal')}</p>
                       <p className="font-medium">${subtotal.toLocaleString()}</p>
                     </div>
                     
                     {discountCode && (
                       <div className="flex justify-between text-green-600">
-                        <p>Descuento ({discountCode.code})</p>
+                        <p>{t('cart.discount')} ({discountCode.code})</p>
                         <p>-${Number(discountCode.discountAmount).toLocaleString()}</p>
                       </div>
                     )}
                     
                     <div className="flex justify-between">
-                      <p>Envío</p>
+                      <p>{t('cart.shipping')}</p>
                       <p className="font-medium">
-                        {shipping === 0 ? 'Gratis' : `$${shipping.toLocaleString()}`}
+                        {shipping === 0 ? t('free') : `$${shipping.toLocaleString()}`}
                       </p>
                     </div>
                     
                     <Separator />
                     
                     <div className="flex justify-between">
-                      <p className="font-bold">Total</p>
+                      <p className="font-bold">{t('cart.total')}</p>
                       <p className="font-bold">${total.toLocaleString()}</p>
                     </div>
                   </div>
@@ -308,15 +310,15 @@ export default function Checkout() {
               </CardContent>
               <CardFooter className="flex flex-col space-y-2">
                 <p className="text-sm text-gray-500 w-full">
-                  Envío gratis en pedidos superiores a $100.000
+                  {t('checkout.free.shipping')}
                 </p>
                 {discountCode && (
                   <div className="p-2 bg-green-50 border border-green-200 rounded text-sm text-green-800 w-full">
-                    <strong>Código aplicado:</strong> {discountCode.code} - Descuento de ${Number(discountCode.discountAmount).toLocaleString()}
+                    <strong>{t('checkout.code.applied')}:</strong> {discountCode.code} - {t('checkout.discount.amount')} ${Number(discountCode.discountAmount).toLocaleString()}
                   </div>
                 )}
                 <p className="text-sm text-gray-500 w-full">
-                  Política de devolución de 30 días
+                  {t('checkout.return.policy')}
                 </p>
               </CardFooter>
             </Card>

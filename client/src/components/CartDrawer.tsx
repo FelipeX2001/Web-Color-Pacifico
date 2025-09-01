@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/hooks/useCart";
 import { useQuery } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -14,6 +15,7 @@ interface CartDrawerProps {
 
 export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
   const { toast } = useToast();
+  const { t } = useLanguage();
   const { cart, discountCode, removeFromCart, updateQuantity, clearCart, applyDiscountCode, removeDiscountCode } = useCart();
   const [total, setTotal] = useState<number>(0);
   const [discountCodeInput, setDiscountCodeInput] = useState<string>('');
@@ -68,8 +70,8 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
   const handleCheckout = () => {
     if (cart.items.length === 0) {
       toast({
-        title: "Tu carrito está vacío",
-        description: "Agrega algunos productos a tu carrito antes de finalizar la compra.",
+        title: t('cart.empty'),
+        description: t('cart.empty.message'),
         variant: "destructive"
       });
       return;
@@ -82,8 +84,8 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
   const handleApplyDiscount = async () => {
     if (!discountCodeInput.trim()) {
       toast({
-        title: "Código requerido",
-        description: "Por favor ingresa un código de descuento",
+        title: t('cart.discount.required'),
+        description: t('cart.discount.required.message'),
         variant: "destructive"
       });
       return;
@@ -137,11 +139,11 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
             transition={{ duration: 0.3, ease: "easeInOut" }}
           >
             <div className="p-4 border-b flex justify-between items-center">
-              <h3 className="text-xl font-bold">Tu Carrito ({cart.items.length})</h3>
+              <h3 className="text-xl font-bold">{t('cart.title')} ({cart.items.length})</h3>
               <button 
                 className="text-gray-600 hover:text-black transition-colors duration-300"
                 onClick={onClose}
-                aria-label="Cerrar carrito"
+                aria-label={t('cart.close')}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -151,13 +153,13 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
               {cart.items.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-full text-center">
                   <ShoppingBagIcon className="h-16 w-16 text-gray-300 mb-4" />
-                  <p className="text-gray-500 mb-4">Tu carrito está vacío</p>
+                  <p className="text-gray-500 mb-4">{t('cart.empty')}</p>
                   <Button 
                     variant="outline" 
                     onClick={onClose}
                     className="btn uppercase"
                   >
-                    Continuar Comprando
+                    {t('continue.shopping')}
                   </Button>
                 </div>
               ) : (
@@ -176,7 +178,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                         <button 
                           className="text-gray-500 hover:text-black transition-colors duration-300"
                           onClick={() => removeFromCart(item.id)}
-                          aria-label="Eliminar artículo"
+                          aria-label={t('cart.remove.item')}
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -189,7 +191,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                           <button 
                             className="px-2 py-1 border-r hover:bg-gray-100 transition-colors duration-300"
                             onClick={() => handleDecreaseQuantity(item.id)}
-                            aria-label="Disminuir cantidad"
+                            aria-label={t('cart.decrease')}
                           >
                             -
                           </button>
@@ -197,7 +199,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                           <button 
                             className="px-2 py-1 border-l hover:bg-gray-100 transition-colors duration-300"
                             onClick={() => handleIncreaseQuantity(item.id)}
-                            aria-label="Aumentar cantidad"
+                            aria-label={t('cart.increase')}
                           >
                             +
                           </button>
@@ -215,13 +217,13 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                 {/* Discount Code Section */}
                 {!discountCode && (
                   <div className="mb-4">
-                    <label className="block text-sm font-medium mb-2">Código de descuento</label>
+                    <label className="block text-sm font-medium mb-2">{t('cart.discount.code')}</label>
                     <div className="flex gap-2">
                       <input
                         type="text"
                         value={discountCodeInput}
                         onChange={(e) => setDiscountCodeInput(e.target.value)}
-                        placeholder="Ingresa tu código"
+                        placeholder={t('cart.discount.placeholder')}
                         className="flex-1 px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent"
                         onKeyPress={(e) => e.key === 'Enter' && handleApplyDiscount()}
                       />
@@ -230,7 +232,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                         disabled={isApplyingDiscount}
                         className="px-4 py-2 bg-black text-white hover:bg-gray-800"
                       >
-                        {isApplyingDiscount ? 'Aplicando...' : 'Aplicar'}
+                        {isApplyingDiscount ? t('cart.discount.applying') : t('cart.discount.apply')}
                       </Button>
                     </div>
                   </div>
@@ -241,8 +243,8 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                   <div className="mb-4 p-3 bg-green-50 border border-green-200 rounded-md">
                     <div className="flex justify-between items-center">
                       <div>
-                        <p className="text-sm font-medium text-green-800">Código aplicado: {discountCode.code}</p>
-                        <p className="text-xs text-green-600">Descuento de ${Number(discountCode.discountAmount).toLocaleString()}</p>
+                        <p className="text-sm font-medium text-green-800">{t('cart.discount.applied')}: {discountCode.code}</p>
+                        <p className="text-xs text-green-600">{t('cart.discount')} ${Number(discountCode.discountAmount).toLocaleString()}</p>
                       </div>
                       <Button
                         variant="ghost"
@@ -259,7 +261,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                 {/* Pricing Summary */}
                 <div className="space-y-2 mb-4">
                   <div className="flex justify-between">
-                    <p>Subtotal</p>
+                    <p>{t('cart.subtotal')}</p>
                     <p className="font-medium">
                       ${cart.items.reduce((acc, item) => {
                         const product = products?.find((p: any) => p.id === item.productId);
@@ -270,19 +272,19 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                   
                   {discountCode && (
                     <div className="flex justify-between text-green-600">
-                      <p>Descuento ({discountCode.code})</p>
+                      <p>{t('cart.discount')} ({discountCode.code})</p>
                       <p>-${Number(discountCode.discountAmount).toLocaleString()}</p>
                     </div>
                   )}
                   
                   <div className="flex justify-between text-lg font-bold border-t pt-2">
-                    <p>Total</p>
+                    <p>{t('cart.total')}</p>
                     <p>${total.toLocaleString()}</p>
                   </div>
                   
                   <div className="flex justify-between text-sm text-gray-600">
-                    <p>Envío</p>
-                    <p>Calculado al finalizar</p>
+                    <p>{t('cart.shipping')}</p>
+                    <p>{t('cart.shipping.calculated')}</p>
                   </div>
                 </div>
                 
@@ -291,7 +293,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                     className="btn w-full py-3 bg-black text-white uppercase mb-3 hover:bg-gold transition-colors duration-300"
                     onClick={handleCheckout}
                   >
-                    Finalizar Compra
+                    {t('cart.checkout')}
                   </Button>
                 </Link>
                 <Button 
@@ -299,7 +301,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                   className="btn w-full py-3 border border-black text-black uppercase hover:bg-gray-100 transition-colors duration-300"
                   onClick={onClose}
                 >
-                  Continuar Comprando
+                  {t('continue.shopping')}
                 </Button>
               </div>
             )}

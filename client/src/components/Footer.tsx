@@ -1,7 +1,9 @@
 import { Link } from "wouter";
 import { Instagram } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Footer() {
+  const { t } = useLanguage();
   return (
     <footer className="bg-white pt-16 pb-8 border-t">
       <div className="container mx-auto px-4">
@@ -10,7 +12,7 @@ export default function Footer() {
             <Link href="/" className="block mb-4">
               <img src="/logo/logo_negro.jpg" alt="Color Pacifico" className="h-12" />
             </Link>
-            <p className="text-gray-600 mb-4">Marca de ropa premium inspirada en la costa para el estilo de vida moderno.</p>
+            <p className="text-gray-600 mb-4">{t('footer.brand.description')}</p>
             <div className="flex space-x-4">
               <a href="https://www.instagram.com/colorpacifico" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-gold transition-colors duration-300">
                 <Instagram className="h-5 w-5" />
@@ -19,88 +21,88 @@ export default function Footer() {
           </div>
           
           <div>
-            <h4 className="font-bold mb-4 uppercase text-sm tracking-wider">Tienda</h4>
+            <h4 className="font-bold mb-4 uppercase text-sm tracking-wider">{t('footer.shop')}</h4>
             <ul className="space-y-2">
               <li>
                 <Link href="/shop" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  Todos los Productos
+                  {t('footer.all.products')}
                 </Link>
               </li>
               <li>
                 <Link href="/shop/t-shirts" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  Camisetas
+                  {t('footer.tshirts')}
                 </Link>
               </li>
               <li>
                 <Link href="/shop/hoodies" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  Sudaderas
+                  {t('footer.hoodies')}
                 </Link>
               </li>
               <li>
                 <Link href="/shop/jackets" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  Chaquetas
+                  {t('footer.jackets')}
                 </Link>
               </li>
               <li>
                 <Link href="/shop/accessories" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  Accesorios
+                  {t('footer.accessories')}
                 </Link>
               </li>
             </ul>
           </div>
           
           <div>
-            <h4 className="font-bold mb-4 uppercase text-sm tracking-wider">Empresa</h4>
+            <h4 className="font-bold mb-4 uppercase text-sm tracking-wider">{t('footer.company')}</h4>
             <ul className="space-y-2">
               <li>
                 <Link href="/about" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  Sobre Nosotros
+                  {t('footer.about.us')}
                 </Link>
               </li>
               <li>
                 <Link href="/sustainability" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  Sostenibilidad
+                  {t('footer.sustainability')}
                 </Link>
               </li>
               <li>
                 <Link href="/terms" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  Términos y Condiciones
+                  {t('footer.terms')}
                 </Link>
               </li>
               <li>
                 <Link href="/privacy" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  Política de Privacidad
+                  {t('footer.privacy')}
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  Contáctanos
+                  {t('footer.contact.us')}
                 </Link>
               </li>
             </ul>
           </div>
           
           <div>
-            <h4 className="font-bold mb-4 uppercase text-sm tracking-wider">Atención al Cliente</h4>
+            <h4 className="font-bold mb-4 uppercase text-sm tracking-wider">{t('footer.customer.service')}</h4>
             <ul className="space-y-2">
               <li>
                 <Link href="/shipping" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  Información de Envío
+                  {t('footer.shipping.info')}
                 </Link>
               </li>
               <li>
                 <Link href="/returns" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  Devoluciones y Cambios
+                  {t('footer.returns')}
                 </Link>
               </li>
               <li>
                 <Link href="/size-guide" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  Guía de Tallas
+                  {t('footer.size.guide')}
                 </Link>
               </li>
               <li>
                 <Link href="/faq" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  Preguntas Frecuentes
+                  {t('footer.faq')}
                 </Link>
               </li>
             </ul>
@@ -108,7 +110,7 @@ export default function Footer() {
         </div>
         
         <div className="border-t pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-gray-600 mb-4 md:mb-0">© 2024 Color Pacifico. Todos los derechos reservados.</p>
+          <p className="text-gray-600 mb-4 md:mb-0">{t('footer.copyright')}</p>
           <div className="flex space-x-6">
             <img 
               src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/2560px-Visa_Inc._logo.svg.png" 
