@@ -134,3 +134,64 @@ export const insertDiscountCodeSchema = createInsertSchema(discountCodes).pick({
 
 export type InsertDiscountCode = z.infer<typeof insertDiscountCodeSchema>;
 export type DiscountCode = typeof discountCodes.$inferSelect;
+
+// Administrators
+export const administrators = pgTable("administrators", {
+  id: serial("id").primaryKey(),
+  email: text("email").notNull().unique(),
+  password: text("password").notNull(),
+  name: text("name").notNull(),
+  createdAt: text("created_at").default("now()"),
+});
+
+export const insertAdministratorSchema = createInsertSchema(administrators).pick({
+  email: true,
+  password: true,
+  name: true,
+});
+
+export type InsertAdministrator = z.infer<typeof insertAdministratorSchema>;
+export type Administrator = typeof administrators.$inferSelect;
+
+// Orders
+export const orders = pgTable("orders", {
+  id: serial("id").primaryKey(),
+  orderNumber: text("order_number").notNull().unique(),
+  customerName: text("customer_name").notNull(),
+  customerPhone: text("customer_phone").notNull(),
+  customerEmail: text("customer_email"),
+  shippingCity: text("shipping_city").notNull(),
+  shippingAddress: text("shipping_address"),
+  paymentMethod: text("payment_method").notNull(), // "credit_card", "pse", "cash", etc.
+  totalAmount: numeric("total_amount", { precision: 10, scale: 2 }).notNull(),
+  discountAmount: numeric("discount_amount", { precision: 10, scale: 2 }).default("0"),
+  discountCode: text("discount_code"),
+  status: text("status").default("pending").notNull(), // "pending", "processing", "completed", "cancelled"
+  paymentStatus: text("payment_status").default("pending").notNull(), // "pending", "paid", "failed"
+  ePaycoReference: text("epayco_reference"),
+  ePaycoTransactionId: text("epayco_transaction_id"),
+  orderItems: jsonb("order_items").notNull(), // JSON array of products with quantities and details
+  createdAt: text("created_at").default("now()"),
+  updatedAt: text("updated_at").default("now()"),
+});
+
+export const insertOrderSchema = createInsertSchema(orders).pick({
+  orderNumber: true,
+  customerName: true,
+  customerPhone: true,
+  customerEmail: true,
+  shippingCity: true,
+  shippingAddress: true,
+  paymentMethod: true,
+  totalAmount: true,
+  discountAmount: true,
+  discountCode: true,
+  status: true,
+  paymentStatus: true,
+  ePaycoReference: true,
+  ePaycoTransactionId: true,
+  orderItems: true,
+});
+
+export type InsertOrder = z.infer<typeof insertOrderSchema>;
+export type Order = typeof orders.$inferSelect;

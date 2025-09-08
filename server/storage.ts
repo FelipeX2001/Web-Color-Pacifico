@@ -6,6 +6,8 @@ import {
   cartItems,
   discountCodes,
   users,
+  administrators,
+  orders,
   type Product, 
   type InsertProduct,
   type Category,
@@ -19,7 +21,11 @@ import {
   type User,
   type InsertUser,
   type DiscountCode,
-  type InsertDiscountCode
+  type InsertDiscountCode,
+  type Administrator,
+  type InsertAdministrator,
+  type Order,
+  type InsertOrder
 } from "@shared/schema";
 import { drizzle } from "drizzle-orm/neon-http";
 import { neon } from "@neondatabase/serverless";
@@ -67,6 +73,19 @@ export interface IStorage {
   // Discount code methods
   getDiscountCodeByCode(code: string): Promise<DiscountCode | undefined>;
   validateDiscountCode(code: string): Promise<DiscountCode | null>;
+  
+  // Administrator methods
+  getAdministratorByEmail(email: string): Promise<Administrator | undefined>;
+  createAdministrator(admin: InsertAdministrator): Promise<Administrator>;
+  validateAdministratorCredentials(email: string, password: string): Promise<Administrator | null>;
+  
+  // Order methods
+  createOrder(order: InsertOrder): Promise<Order>;
+  getAllOrders(): Promise<Order[]>;
+  getOrderById(id: number): Promise<Order | undefined>;
+  getOrderByOrderNumber(orderNumber: string): Promise<Order | undefined>;
+  updateOrderStatus(id: number, status: string, paymentStatus?: string): Promise<Order | undefined>;
+  updateOrderPaymentInfo(id: number, ePaycoReference: string, ePaycoTransactionId: string): Promise<Order | undefined>;
 }
 
 export class MemStorage implements IStorage {
@@ -447,6 +466,66 @@ export class MemStorage implements IStorage {
     
     return discountCode;
   }
+  
+  // Administrator methods (stub implementation for MemStorage)
+  async getAdministratorByEmail(email: string): Promise<Administrator | undefined> {
+    if (email === "oceanagencycol@gmail.com") {
+      return {
+        id: 1,
+        email: "oceanagencycol@gmail.com",
+        password: "Ocean@_2.0.2.5", // In real app, this should be hashed
+        name: "Administrator",
+        createdAt: "2025-01-08"
+      };
+    }
+    return undefined;
+  }
+  
+  async createAdministrator(admin: InsertAdministrator): Promise<Administrator> {
+    return {
+      id: 1,
+      ...admin,
+      createdAt: new Date().toISOString()
+    };
+  }
+  
+  async validateAdministratorCredentials(email: string, password: string): Promise<Administrator | null> {
+    const admin = await this.getAdministratorByEmail(email);
+    if (admin && admin.password === password) {
+      return admin;
+    }
+    return null;
+  }
+  
+  // Order methods (stub implementation for MemStorage)
+  async createOrder(order: InsertOrder): Promise<Order> {
+    return {
+      id: Date.now(),
+      ...order,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+  }
+  
+  async getAllOrders(): Promise<Order[]> {
+    return [];
+  }
+  
+  async getOrderById(id: number): Promise<Order | undefined> {
+    return undefined;
+  }
+  
+  async getOrderByOrderNumber(orderNumber: string): Promise<Order | undefined> {
+    return undefined;
+  }
+  
+  async updateOrderStatus(id: number, status: string, paymentStatus?: string): Promise<Order | undefined> {
+    return undefined;
+  }
+  
+  async updateOrderPaymentInfo(id: number, ePaycoReference: string, ePaycoTransactionId: string): Promise<Order | undefined> {
+    return undefined;
+  }
 }
 
 // Database Storage Implementation
@@ -629,6 +708,72 @@ export class DbStorage implements IStorage {
     }
     
     return discountCode;
+  }
+  
+  // Administrator methods
+  async getAdministratorByEmail(email: string): Promise<Administrator | undefined> {
+    const result = await this.db.select().from(administrators).where(eq(administrators.email, email));
+    return result[0];
+  }
+  
+  async createAdministrator(admin: InsertAdministrator): Promise<Administrator> {
+    const result = await this.db.insert(administrators).values(admin).returning();
+    return result[0];
+  }
+  
+  async validateAdministratorCredentials(email: string, password: string): Promise<Administrator | null> {
+    const admin = await this.getAdministratorByEmail(email);
+    if (admin && admin.password === password) {
+      return admin;
+    }
+    return null;
+  }
+  
+  // Order methods
+  async createOrder(order: InsertOrder): Promise<Order> {
+    const result = await this.db.insert(orders).values(order).returning();
+    return result[0];
+  }
+  
+  async getAllOrders(): Promise<Order[]> {
+    const result = await this.db.select().from(orders);
+    return result.sort((a, b) => new Date(b.createdAt || '').getTime() - new Date(a.createdAt || '').getTime());
+  }
+  
+  async getOrderById(id: number): Promise<Order | undefined> {
+    const result = await this.db.select().from(orders).where(eq(orders.id, id));
+    return result[0];
+  }
+  
+  async getOrderByOrderNumber(orderNumber: string): Promise<Order | undefined> {
+    const result = await this.db.select().from(orders).where(eq(orders.orderNumber, orderNumber));
+    return result[0];
+  }
+  
+  async updateOrderStatus(id: number, status: string, paymentStatus?: string): Promise<Order | undefined> {
+    const updateData: any = { status, updatedAt: new Date().toISOString() };
+    if (paymentStatus) {
+      updateData.paymentStatus = paymentStatus;
+    }
+    
+    const result = await this.db.update(orders)
+      .set(updateData)
+      .where(eq(orders.id, id))
+      .returning();
+    return result[0];
+  }
+  
+  async updateOrderPaymentInfo(id: number, ePaycoReference: string, ePaycoTransactionId: string): Promise<Order | undefined> {
+    const result = await this.db.update(orders)
+      .set({ 
+        ePaycoReference, 
+        ePaycoTransactionId, 
+        paymentStatus: "paid",
+        updatedAt: new Date().toISOString() 
+      })
+      .where(eq(orders.id, id))
+      .returning();
+    return result[0];
   }
 }
 
