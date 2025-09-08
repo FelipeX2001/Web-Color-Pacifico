@@ -88,17 +88,6 @@ export default function Navbar({ toggleCart, cartItemsCount, scrolled }: NavbarP
             >
               {t('nav.about')}
             </Link>
-            <Link 
-              href="/contact" 
-              className={`nav-item text-white hover:text-gold transition-colors duration-300 ${location === '/contact' ? 'text-gold' : ''}`}
-              onClick={() => {
-                if (location === '/contact') {
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
-              }}
-            >
-              Contacto
-            </Link>
           </nav>
           
           {/* Right side icons */}

@@ -59,52 +59,12 @@ export default function Footer() {
                   {t('footer.about.us')}
                 </Link>
               </li>
-              <li>
-                <Link href="/sustainability" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  {t('footer.sustainability')}
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  {t('footer.terms')}
-                </Link>
-              </li>
-              <li>
-                <Link href="/privacy" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  {t('footer.privacy')}
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  {t('footer.contact.us')}
-                </Link>
-              </li>
             </ul>
           </div>
           
           <div>
             <h4 className="font-bold mb-4 uppercase text-sm tracking-wider">{t('footer.customer.service')}</h4>
             <ul className="space-y-2">
-              <li>
-                <Link href="/shipping" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  {t('footer.shipping.info')}
-                </Link>
-              </li>
-              <li>
-                <Link href="/returns" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  {t('footer.returns')}
-                </Link>
-              </li>
-              <li>
-                <Link href="/size-guide" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  {t('footer.size.guide')}
-                </Link>
-              </li>
-              <li>
-                <Link href="/faq" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  {t('footer.faq')}
-                </Link>
-              </li>
             </ul>
           </div>
         </div>
