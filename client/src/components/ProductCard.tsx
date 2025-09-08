@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
+import { RotateCcw } from "lucide-react";
 import { Product, Color } from "@shared/schema";
 import ColorSelector from "./ColorSelector";
 import { Button } from "@/components/ui/button";
@@ -43,6 +44,18 @@ export default function ProductCard({ product, colors, useSecondImageFirst = fal
       setCurrentImageUrl(product.imageUrl);
     }
   };
+
+  // Función para alternar entre las imágenes disponibles (frontal/trasera)
+  const toggleImageView = (e: React.MouseEvent) => {
+    e.preventDefault(); // Evitar navegación del link
+    e.stopPropagation(); // Evitar que se propague al link padre
+    
+    if (product.imageUrls && product.imageUrls.length > 1) {
+      const nextIndex = (currentImageIndex + 1) % product.imageUrls.length;
+      setCurrentImageIndex(nextIndex);
+      setCurrentImageUrl(product.imageUrls[nextIndex]);
+    }
+  };
   
   // Inicializar la imagen cuando cambia el producto
   useEffect(() => {
@@ -83,7 +96,7 @@ export default function ProductCard({ product, colors, useSecondImageFirst = fal
   
   return (
     <div className="product-card group">
-      <div className="mb-4 overflow-hidden relative">
+      <div className="mb-4 overflow-hidden relative group">
         <Link href={`/product/${product.slug}`}>
           <img 
             src={currentImageUrl} 
@@ -96,6 +109,18 @@ export default function ProductCard({ product, colors, useSecondImageFirst = fal
             </div>
           )}
         </Link>
+        
+        {/* Botón para alternar vista de imagen */}
+        {product.imageUrls && product.imageUrls.length > 1 && (
+          <button
+            onClick={toggleImageView}
+            className="absolute top-2 left-2 bg-black bg-opacity-60 hover:bg-opacity-80 text-white rounded-full p-2 opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110"
+            aria-label="Alternar vista de imagen"
+            title={currentImageIndex === 0 ? "Ver parte trasera" : "Ver parte frontal"}
+          >
+            <RotateCcw className="h-4 w-4" />
+          </button>
+        )}
       </div>
       <div className="flex justify-between items-start mb-2">
         <div>
