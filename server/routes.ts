@@ -451,6 +451,179 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin authentication middleware
+  const requireAdminAuth = (req: any, res: any, next: any) => {
+    if (!req.session?.adminId) {
+      return res.status(401).json({ message: "Admin authentication required" });
+    }
+    next();
+  };
+
+  // Admin authentication endpoints
+  app.post("/api/admin/login", async (req, res) => {
+    try {
+      const { email, password } = req.body;
+      
+      if (!email || !password) {
+        return res.status(400).json({ message: "Email y contraseña requeridos" });
+      }
+      
+      const admin = await storage.validateAdministratorCredentials(email, password);
+      
+      if (!admin) {
+        return res.status(401).json({ message: "Credenciales inválidas" });
+      }
+      
+      // Store admin ID in session
+      req.session.adminId = admin.id;
+      req.session.adminEmail = admin.email;
+      
+      res.json({ 
+        success: true, 
+        admin: { 
+          id: admin.id, 
+          email: admin.email, 
+          name: admin.name 
+        } 
+      });
+    } catch (error) {
+      console.error("Error in admin login:", error);
+      res.status(500).json({ message: "Error en inicio de sesión" });
+    }
+  });
+
+  app.post("/api/admin/logout", (req: any, res) => {
+    req.session.destroy((err: any) => {
+      if (err) {
+        return res.status(500).json({ message: "Error al cerrar sesión" });
+      }
+      res.json({ success: true });
+    });
+  });
+
+  app.get("/api/admin/me", requireAdminAuth, async (req: any, res) => {
+    try {
+      const admin = await storage.getAdministratorByEmail(req.session.adminEmail);
+      if (!admin) {
+        return res.status(404).json({ message: "Administrador no encontrado" });
+      }
+      
+      res.json({ 
+        id: admin.id, 
+        email: admin.email, 
+        name: admin.name 
+      });
+    } catch (error) {
+      console.error("Error fetching admin:", error);
+      res.status(500).json({ message: "Error al obtener datos del administrador" });
+    }
+  });
+
+  // Order creation endpoint (for checkout process)
+  app.post("/api/orders", async (req, res) => {
+    try {
+      const {
+        customerName,
+        customerPhone,
+        customerEmail,
+        shippingCity,
+        shippingAddress,
+        paymentMethod,
+        totalAmount,
+        discountAmount,
+        discountCode,
+        orderItems,
+        ePaycoReference,
+        ePaycoTransactionId
+      } = req.body;
+      
+      if (!customerName || !customerPhone || !shippingCity || !paymentMethod || !totalAmount || !orderItems) {
+        return res.status(400).json({ message: "Datos de pedido incompletos" });
+      }
+      
+      // Generate unique order number
+      const orderNumber = `CP-${Date.now()}-${Math.random().toString(36).substr(2, 5).toUpperCase()}`;
+      
+      const order = await storage.createOrder({
+        orderNumber,
+        customerName,
+        customerPhone,
+        customerEmail,
+        shippingCity,
+        shippingAddress,
+        paymentMethod,
+        totalAmount: totalAmount.toString(),
+        discountAmount: discountAmount ? discountAmount.toString() : "0",
+        discountCode,
+        status: "pending",
+        paymentStatus: ePaycoReference ? "paid" : "pending",
+        ePaycoReference,
+        ePaycoTransactionId,
+        orderItems: JSON.stringify(orderItems)
+      });
+      
+      res.status(201).json(order);
+    } catch (error) {
+      console.error("Error creating order:", error);
+      res.status(500).json({ message: "Error al crear pedido" });
+    }
+  });
+
+  // Admin order management endpoints
+  app.get("/api/admin/orders", requireAdminAuth, async (req, res) => {
+    try {
+      const orders = await storage.getAllOrders();
+      res.json(orders);
+    } catch (error) {
+      console.error("Error fetching orders:", error);
+      res.status(500).json({ message: "Error al obtener pedidos" });
+    }
+  });
+
+  app.get("/api/admin/orders/:id", requireAdminAuth, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "ID de pedido inválido" });
+      }
+      
+      const order = await storage.getOrderById(id);
+      if (!order) {
+        return res.status(404).json({ message: "Pedido no encontrado" });
+      }
+      
+      res.json(order);
+    } catch (error) {
+      console.error("Error fetching order:", error);
+      res.status(500).json({ message: "Error al obtener pedido" });
+    }
+  });
+
+  app.patch("/api/admin/orders/:id", requireAdminAuth, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "ID de pedido inválido" });
+      }
+      
+      const { status, paymentStatus } = req.body;
+      
+      if (!status && !paymentStatus) {
+        return res.status(400).json({ message: "Estado requerido" });
+      }
+      
+      const order = await storage.updateOrderStatus(id, status, paymentStatus);
+      if (!order) {
+        return res.status(404).json({ message: "Pedido no encontrado" });
+      }
+      
+      res.json(order);
+    } catch (error) {
+      console.error("Error updating order:", error);
+      res.status(500).json({ message: "Error al actualizar pedido" });
+    }
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;
