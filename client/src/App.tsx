@@ -22,7 +22,7 @@ function Router() {
   return (
     <Switch>
       {/* Admin routes without main layout */}
-      <Route path="/admin" component={AdminLogin} />
+      <Route path="/admin/login" component={AdminLogin} />
       <Route path="/admin/dashboard" component={AdminDashboard} />
       
       {/* Main application routes with layout */}
