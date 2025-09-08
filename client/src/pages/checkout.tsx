@@ -24,12 +24,41 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { ChevronLeft, CreditCard } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { apiRequest } from "@/lib/queryClient";
+
+// Helper function to create order
+const createOrder = async (orderData: {
+  customerName: string;
+  customerPhone: string;
+  customerEmail?: string;
+  shippingCity: string;
+  shippingAddress?: string;
+  paymentMethod: string;
+  totalAmount: number;
+  discountAmount?: number;
+  discountCode?: string;
+  orderItems: any[];
+}) => {
+  const response = await apiRequest("POST", "/api/orders", orderData);
+  return response.json();
+};
 
 export default function Checkout() {
   const { t } = useLanguage();
   const { toast } = useToast();
   const { cart, discountCode, clearCart } = useCart();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    address: "",
+    city: "",
+    state: "",
+    zip: "",
+    country: "CO"
+  });
   
   // Fetch product details for cart items
   const { data: products } = useQuery({
@@ -55,7 +84,16 @@ export default function Checkout() {
   const shipping = subtotalAfterDiscount > 100000 ? 0 : 10000; // Free shipping over $100,000 COP
   const total = subtotalAfterDiscount + shipping;
   
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSelectChange = (name: string, value: string) => {
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+  
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (cart.items.length === 0) {
@@ -69,16 +107,46 @@ export default function Checkout() {
     
     setIsSubmitting(true);
     
-    // Simulate payment processing
-    setTimeout(() => {
+    try {
+      // Create order in database
+      await createOrder({
+        customerName: `${formData.firstName} ${formData.lastName}`,
+        customerPhone: formData.phone,
+        customerEmail: formData.email,
+        shippingCity: formData.city,
+        shippingAddress: formData.address,
+        paymentMethod: "mock_payment", // This is a simulated payment
+        totalAmount: total,
+        discountAmount: discount,
+        discountCode: discountCode?.code,
+        orderItems: cart.items.map(item => {
+          const product = products?.find((p: any) => p.id === item.productId);
+          return {
+            productId: item.productId,
+            productName: product?.name || 'Producto',
+            quantity: item.quantity,
+            size: item.size,
+            price: product ? Number(product.price) : 0
+          };
+        })
+      });
+      
       toast({
-        title: "Order placed successfully!",
-        description: "Thank you for your purchase.",
+        title: t('checkout.success.title') || "Order placed successfully!",
+        description: t('checkout.success.description') || "Thank you for your purchase.",
       });
       clearCart();
-      setIsSubmitting(false);
       window.location.href = "/";
-    }, 1500);
+    } catch (error: any) {
+      console.error("Error creating order:", error);
+      toast({
+        title: "Error",
+        description: "There was an error placing your order. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
   
   const getProductName = (productId: number) => {
@@ -121,33 +189,68 @@ export default function Checkout() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="firstName">{t('checkout.first.name')}</Label>
-                      <Input id="firstName" required />
+                      <Input 
+                        id="firstName" 
+                        name="firstName"
+                        value={formData.firstName}
+                        onChange={handleInputChange}
+                        required 
+                      />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="lastName">{t('checkout.last.name')}</Label>
-                      <Input id="lastName" required />
+                      <Input 
+                        id="lastName" 
+                        name="lastName"
+                        value={formData.lastName}
+                        onChange={handleInputChange}
+                        required 
+                      />
                     </div>
                   </div>
                   
                   <div className="space-y-2">
                     <Label htmlFor="email">{t('checkout.email')}</Label>
-                    <Input id="email" type="email" required />
+                    <Input 
+                      id="email" 
+                      name="email"
+                      type="email" 
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      required 
+                    />
                   </div>
                   
                   <div className="space-y-2">
                     <Label htmlFor="phone">{t('checkout.phone')}</Label>
-                    <Input id="phone" type="tel" required />
+                    <Input 
+                      id="phone" 
+                      name="phone"
+                      type="tel" 
+                      value={formData.phone}
+                      onChange={handleInputChange}
+                      required 
+                    />
                   </div>
                   
                   <div className="space-y-2">
                     <Label htmlFor="address">{t('checkout.address')}</Label>
-                    <Input id="address" required />
+                    <Input 
+                      id="address" 
+                      name="address"
+                      value={formData.address}
+                      onChange={handleInputChange}
+                      required 
+                    />
                   </div>
                   
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="city">{t('checkout.city')}</Label>
-                      <Select>
+                      <Select 
+                        value={formData.city} 
+                        onValueChange={(value) => handleSelectChange('city', value)}
+                      >
                         <SelectTrigger id="city">
                           <SelectValue placeholder={t('checkout.select.city')} />
                         </SelectTrigger>
@@ -165,7 +268,10 @@ export default function Checkout() {
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="state">{t('checkout.department')}</Label>
-                      <Select>
+                      <Select 
+                        value={formData.state} 
+                        onValueChange={(value) => handleSelectChange('state', value)}
+                      >
                         <SelectTrigger id="state">
                           <SelectValue placeholder={t('checkout.select.department')} />
                         </SelectTrigger>
@@ -183,13 +289,22 @@ export default function Checkout() {
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="zip">{t('checkout.postal.code')}</Label>
-                      <Input id="zip" required />
+                      <Input 
+                        id="zip" 
+                        name="zip"
+                        value={formData.zip}
+                        onChange={handleInputChange}
+                        required 
+                      />
                     </div>
                   </div>
                   
                   <div className="space-y-2">
                     <Label htmlFor="country">{t('checkout.country')}</Label>
-                    <Select defaultValue="CO">
+                    <Select 
+                      value={formData.country} 
+                      onValueChange={(value) => handleSelectChange('country', value)}
+                    >
                       <SelectTrigger id="country">
                         <SelectValue placeholder={t('checkout.select.country')} />
                       </SelectTrigger>

@@ -25,6 +25,25 @@ import { Separator } from "@/components/ui/separator";
 import { ChevronLeft, CreditCard, Loader2 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 
+// Helper function to create order
+const createOrder = async (orderData: {
+  customerName: string;
+  customerPhone: string;
+  customerEmail?: string;
+  shippingCity: string;
+  shippingAddress?: string;
+  paymentMethod: string;
+  totalAmount: number;
+  discountAmount?: number;
+  discountCode?: string;
+  orderItems: any[];
+  ePaycoReference?: string;
+  ePaycoTransactionId?: string;
+}) => {
+  const response = await apiRequest("POST", "/api/orders", orderData);
+  return response.json();
+};
+
 declare global {
   interface Window {
     ePayco: any;
@@ -201,6 +220,36 @@ export default function EpaycoCheckout() {
           const payment = await paymentResponse.json();
           
           if (payment.success) {
+            // Create order in database
+            try {
+              await createOrder({
+                customerName: `${formData.firstName} ${formData.lastName}`,
+                customerPhone: formData.cellPhone || formData.phone,
+                customerEmail: formData.email,
+                shippingCity: formData.city,
+                shippingAddress: formData.address,
+                paymentMethod: "credit_card",
+                totalAmount: total,
+                discountAmount: discount,
+                discountCode: discountCode?.code,
+                orderItems: cart.items.map(item => {
+                  const product = products?.find((p: any) => p.id === item.productId);
+                  return {
+                    productId: item.productId,
+                    productName: product?.name || 'Producto',
+                    quantity: item.quantity,
+                    size: item.size,
+                    price: product ? Number(product.price) : 0
+                  };
+                }),
+                ePaycoReference: payment.data?.ref_payco,
+                ePaycoTransactionId: payment.data?.x_transaction_id
+              });
+            } catch (orderError) {
+              console.error("Error creating order:", orderError);
+              // Continue anyway - payment was successful
+            }
+            
             toast({
               title: "¡Pago exitoso!",
               description: "Tu pedido ha sido procesado correctamente.",
