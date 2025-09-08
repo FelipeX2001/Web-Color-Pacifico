@@ -110,16 +110,46 @@ export default function ProductCard({ product, colors, useSecondImageFirst = fal
           )}
         </Link>
         
-        {/* Botón para alternar vista de imagen */}
+        {/* Botones para alternar vista de imagen */}
         {product.imageUrls && product.imageUrls.length > 1 && (
-          <button
-            onClick={toggleImageView}
-            className="absolute top-2 left-2 bg-black bg-opacity-60 hover:bg-opacity-80 text-white rounded-full p-2 opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110"
-            aria-label="Alternar vista de imagen"
-            title={currentImageIndex === 0 ? "Ver parte trasera" : "Ver parte frontal"}
-          >
-            <RotateCcw className="h-4 w-4" />
-          </button>
+          <div className="absolute top-2 left-2 opacity-0 group-hover:opacity-100 transition-all duration-300">
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (product.imageUrls && product.imageUrls.length > 1) {
+                  const prevIndex = currentImageIndex === 0 ? product.imageUrls.length - 1 : currentImageIndex - 1;
+                  setCurrentImageIndex(prevIndex);
+                  setCurrentImageUrl(product.imageUrls[prevIndex]);
+                }
+              }}
+              className="bg-black bg-opacity-60 hover:bg-opacity-80 text-white rounded-full p-2 mb-1 transition-all duration-300 hover:scale-110 block"
+              aria-label="Imagen anterior"
+              title="Ver imagen anterior"
+            >
+              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (product.imageUrls && product.imageUrls.length > 1) {
+                  const nextIndex = (currentImageIndex + 1) % product.imageUrls.length;
+                  setCurrentImageIndex(nextIndex);
+                  setCurrentImageUrl(product.imageUrls[nextIndex]);
+                }
+              }}
+              className="bg-black bg-opacity-60 hover:bg-opacity-80 text-white rounded-full p-2 transition-all duration-300 hover:scale-110 block"
+              aria-label="Imagen siguiente"
+              title="Ver imagen siguiente"
+            >
+              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
         )}
       </div>
       <div className="flex justify-between items-start mb-2">
