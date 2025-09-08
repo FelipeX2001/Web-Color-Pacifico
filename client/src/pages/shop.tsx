@@ -31,7 +31,7 @@ export default function Shop() {
   // Fetch products
   const { data: products, isLoading: productsLoading } = useQuery({
     queryKey: categorySlug 
-      ? ['/api/products/category', categorySlug] 
+      ? ['/api/products/category/slug', categorySlug] 
       : ['/api/products'],
   });
   
@@ -39,6 +39,11 @@ export default function Shop() {
   const { data: colors, isLoading: colorsLoading } = useQuery({
     queryKey: ['/api/colors'],
   });
+
+  // Debug logging
+  console.log('Categories data:', categories, 'Is array:', Array.isArray(categories));
+  console.log('Products data:', products, 'Is array:', Array.isArray(products));
+  console.log('Colors data:', colors, 'Is array:', Array.isArray(colors));
   
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -47,7 +52,7 @@ export default function Shop() {
   const isLoading = categoriesLoading || productsLoading || colorsLoading;
   
   const getCategoryTitle = () => {
-    if (categorySlug && categories) {
+    if (categorySlug && categories && Array.isArray(categories)) {
       const category = categories.find((cat: any) => cat.slug === categorySlug);
       return category ? category.name : t('shop.title');
     }
@@ -55,7 +60,7 @@ export default function Shop() {
   };
   
   const getSortedProducts = () => {
-    if (!products) return [];
+    if (!products || !Array.isArray(products)) return [];
     
     const productsCopy = [...products];
     
@@ -99,7 +104,7 @@ export default function Shop() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">{t('shop.title')}</SelectItem>
-                {categories && categories.map((category: any) => (
+                {categories && Array.isArray(categories) && (categories as any[]).map((category: any) => (
                   <SelectItem key={category.id} value={category.slug}>
                     {category.name}
                   </SelectItem>
@@ -139,15 +144,15 @@ export default function Shop() {
               </div>
             ))}
           </div>
-        ) : products && products.length > 0 ? (
+        ) : products && Array.isArray(products) && products.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
             {getSortedProducts().map((product: any) => (
               <ProductCard 
                 key={product.id} 
                 product={product} 
-                colors={colors.filter((color: any) => 
-                  product.colors.includes(color.id)
-                )} 
+                colors={Array.isArray(colors) ? colors.filter((color: any) => 
+                  product.colors && product.colors.includes(color.id)
+                ) : []} 
                 useSecondImageFirst={true}
               />
             ))}
