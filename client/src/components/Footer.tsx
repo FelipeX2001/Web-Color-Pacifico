@@ -29,23 +29,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/shop/t-shirts" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  {t('footer.tshirts')}
-                </Link>
-              </li>
-              <li>
-                <Link href="/shop/hoodies" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  {t('footer.hoodies')}
-                </Link>
-              </li>
-              <li>
-                <Link href="/shop/jackets" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  {t('footer.jackets')}
-                </Link>
-              </li>
-              <li>
-                <Link href="/shop/accessories" className="text-gray-600 hover:text-gold transition-colors duration-300">
-                  {t('footer.accessories')}
+                <Link href="/shop/camisas" className="text-gray-600 hover:text-gold transition-colors duration-300">
+                  Camisas
                 </Link>
               </li>
             </ul>

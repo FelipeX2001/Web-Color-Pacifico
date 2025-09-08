@@ -148,6 +148,7 @@ export default function Shop() {
                 colors={colors.filter((color: any) => 
                   product.colors.includes(color.id)
                 )} 
+                useSecondImageFirst={true}
               />
             ))}
           </div>
